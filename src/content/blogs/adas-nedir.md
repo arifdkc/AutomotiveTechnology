@@ -77,7 +77,9 @@ AB kuralları önce yeni tiplere, sonra tüm yeni araçlara uygulanır. Yeni tip
 
 ### Türkiye'de durum
 
-Türkiye'de (AB) 2019/2144'ün karşılığı olan [bir yönetmelik var](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.34512.doc). Yönetmelik 14 Mayıs 2020 tarihli ve 31127 sayılı Resmî Gazete'de yayımlandı. AB'deki tarihleri Türkiye için olduğu gibi kabul etmeyin. Uygulama tarihleri ve istisnalar için güncel Resmî Gazete'ye bakılmalıdır.
+Türkiye'de (AB) 2019/2144'ün karşılığı olan [aynı numaralı yönetmelik](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34512&MevzuatTur=7&MevzuatTertip=5) yürürlükte. Yönetmelik 14 Mayıs 2020 tarihli ve 31127 sayılı Resmî Gazete'de yayımlandı, son değişikliği 31 Aralık 2025 tarihli. Akıllı hız desteği, yorgunluk uyarısı, gelişmiş dikkat dağınıklığı uyarısı ile yaya ve bisikletliyi kapsayan acil frenleme Türkiye'deki metinde de yer alıyor.
+
+Her sistemin uygulama tarihi yönetmeliğin Ek-II'sinde belirtilir. O tarihten sonra şartı sağlamayan yeni araca uygunluk belgesi düzenlenemez. Belgesi daha önce düzenlenmiş tam araçlar ise 12 ay içinde satılıp tescil edilebilir. Bu geçiş süresi nedeniyle AB'deki tarihleri Türkiye'de satılan her yeni araç için olduğu gibi kabul etmeyin.
 
 ### Araç içi haberleşme ve yazılım
 
@@ -89,4 +91,4 @@ Bir uyarının ekrana gelmesi veya frene komut gitmesi, araçtaki birimlerin bil
 - [(AB) 2019/2144 sayılı tüzük, Ek II](https://www.legislation.gov.uk/eur/2019/2144/annex/II/adopted?view=plain+extent&timeline=false)
 - [AB Karadağ Delegasyonu (EEAS): Yeni araç güvenliği kuralları](https://www.eeas.europa.eu/delegations/montenegro/safer-cars-safer-roads-new-rules-take-effect_en)
 - [NHTSA: Otomasyon seviyeleri](https://www.nhtsa.gov/document/levels-automation)
-- [Mevzuat Bilgi Sistemi: İlgili yönetmelik metni](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.34512.doc)
+- [Mevzuat Bilgi Sistemi: AB/2019/2144 yönetmeliğinin güncel metni](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34512&MevzuatTur=7&MevzuatTertip=5)

@@ -89,7 +89,7 @@ Tablo genel takvimi gösterir, küçük seri üretimde tarihler farklı olabilir
 
 Sonradan tamamlanan araç, yapımı birden fazla aşamada biten araçtır. Şasi üzerine kasa eklenen bir ticari araç buna örnektir.
 
-Türkiye için [basında yer alan yönetmelik metnine](https://www.hukukihaber.net/motorlu-araclar-ve-romorklari-ile-bunlarin-aksam-sistem-ve-ayri-teknik-unitelerinin-tip-onayi-ve-piyasa-gozetimi-ve-denetimi-hakkinda-yonetmelik-ab2018858te-degisiklik-1/amp) göre, 24 Haziran 2026 tarihli ve 33290 sayılı Resmî Gazete'deki değişiklikle, tam araç olarak üretilen M ve N sınıfı araçlarda yazılım güncellemesi şartları 7 Temmuz 2026'dan itibaren aranıyor. Resmî işlem yapacaksanız düzenlemenin kendi metnini esas alın.
+Türkiye'de [24 Haziran 2026 tarihli ve 33290 sayılı Resmî Gazete'de](https://www.resmigazete.gov.tr/eskiler/2026/06/20260624-3.htm) yayımlanan değişiklik, yazılım güncellemesi şartlarını sağlamayan M ve N sınıfı tam araçların 7 Temmuz 2026'dan itibaren tescilini, piyasaya arzını ve hizmete girmesini yasaklıyor. M sınıfı yolcu, N sınıfı yük taşıyan motorlu araçları kapsar.
 
 Yazılımla yakından ilgili iki konuyu daha okumak isterseniz [ADAS](/blogs/adas-nedir) ve [BMS](/blogs/bms-nedir) yazılarımıza bakabilirsiniz.
 
@@ -100,6 +100,5 @@ Yazılımla yakından ilgili iki konuyu daha okumak isterseniz [ADAS](/blogs/ada
 - [Texas Instruments: SPRY345 teknik belgesi](https://ti.com/lit/spry345)
 - [UN R156 metni, AB Resmî Gazetesi 2021/388](https://eur-lex.europa.eu/eli/reg/2021/388/oj)
 - [(AB) 2022/2236 (PDF)](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32022R2236)
-- [VCA: Siber güvenlik ve yazılım güncelleme tarihleri](https://www.vehicle-certification-agency.gov.uk/?p=8716)
-- [Hukuki Haber: Tip onayı yönetmeliği değişikliği (ikincil kaynak)](https://www.hukukihaber.net/motorlu-araclar-ve-romorklari-ile-bunlarin-aksam-sistem-ve-ayri-teknik-unitelerinin-tip-onayi-ve-piyasa-gozetimi-ve-denetimi-hakkinda-yonetmelik-ab2018858te-degisiklik-1/amp)
+- [Resmî Gazete, 24 Haziran 2026, sayı 33290: AB/2018/858 yönetmeliğinde değişiklik](https://www.resmigazete.gov.tr/eskiler/2026/06/20260624-3.htm)
 - [(AB) 2019/2144 sayılı tüzük, Ek II](https://www.legislation.gov.uk/eur/2019/2144/annex/II/adopted?view=plain+extent&timeline=false)

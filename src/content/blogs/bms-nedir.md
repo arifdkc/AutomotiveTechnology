@@ -28,7 +28,7 @@ Aynı nedenle iki aracın yüzdesini karşılaştırırken temkinli olun. Yüzde
 
 ## Hücreler neden dengelenir?
 
-Aynı pakette yan yana duran hücreler her zaman aynı doluluk seviyesinde olmaz. Biri üst sınıra ulaştığında, diğerlerinde hâlâ yer olsa bile o hücreyi korumak için şarjın durması gerekir. Boşalırken de benzer bir durum yaşanır: ilk boşalan hücre [bütün paketi sınırlar](https://arxiv.org/pdf/2411.05478).
+Aynı pakette yan yana duran hücreler her zaman aynı doluluk seviyesinde olmaz. Biri üst sınıra ulaştığında, diğerlerinde hâlâ yer olsa bile o hücreyi korumak için şarjın durması gerekir. Boşalırken de benzer bir durum yaşanır: ilk boşalan hücre [bütün paketi sınırlar](https://www.mdpi.com/2313-0105/11/9/327).
 
 Dengeleme bu farkı küçültür. Böylece paketteki enerjinin daha büyük bölümü kullanılabilir hâle gelir. Bu iş arka planda yürür, sürücünün ayrıca bir şey yapmasını gerektirmez.
 
@@ -52,7 +52,7 @@ Bu üç kavram sık karıştırılır. Yine şişe örneğiyle gidelim: SoC şi�
 | SoH | State of Health | Sağlık durumu | Yeni hâline göre ne durumda? |
 | SoP | State of Power | Güç durumu | Şu anda ne kadar güç verebilir veya alabilir? |
 
-SoC hesabında kullanılan yöntemlerden biri [coulomb sayımıdır](https://www.analog.com/en/resources/technical-articles/a-closer-look-at-state-of-charge-and-state-health-estimation-tech.html). Bataryaya giren ve çıkan akım zaman üzerinden toplanır, sonuç bilinen bir başlangıç değerine eklenir. Yöntemin mantığı basittir, zayıf yanı da aynı yerden gelir: başlangıç değeri yanlışsa sonuç da yanlış olur, akım ölçümündeki küçük sapmalar ise toplandıkça büyür.
+SoC hesabında kullanılan yöntemlerden biri [coulomb sayımıdır](https://ntrs.nasa.gov/citations/20220008848). Bataryaya giren ve çıkan akım zaman üzerinden toplanır, sonuç bilinen bir başlangıç değerine eklenir. Yöntemin mantığı basittir, zayıf yanı da aynı yerden gelir: başlangıç değeri yanlışsa sonuç da yanlış olur, akım ölçümündeki küçük sapmalar ise toplandıkça büyür.
 
 ### Pasif ve aktif dengeleme
 
@@ -88,5 +88,5 @@ BMS'in ürettiği bilgi, araçtaki başka birimlerin de işine yarar. Kontrol ü
 - [NXP: BMS işlevsel güvenlik teknik belgesi (PDF)](https://www.nxp.com/docs/en/white-paper/SFBPBMSWP.pdf)
 - [Ashok ve diğerleri, 2022, Energies (MDPI)](https://www.mdpi.com/1996-1073/15/12/4227)
 - [Di Luca ve diğerleri, batarya durum tahmini ve yönetimi derlemesi, Politecnico di Torino (PDF)](https://iris.polito.it/bitstream/11583/2984791/1/Review%20on%20Battery%20State%20Estimation%20and%20Management%20Solutions.pdf)
-- [Analog Devices: SoC ve SoH tahmin yöntemleri](https://www.analog.com/en/resources/technical-articles/a-closer-look-at-state-of-charge-and-state-health-estimation-tech.html)
-- [Hücre dengeleme yöntemleri derlemesi, arXiv 2411.05478 (PDF)](https://arxiv.org/pdf/2411.05478)
+- [Movassagh ve diğerleri, 2021, coulomb sayımı üzerine inceleme, Energies (NASA arşivi)](https://ntrs.nasa.gov/citations/20220008848)
+- [Qi ve diğerleri, 2025, hücre dengeleme derlemesi, Batteries (MDPI)](https://www.mdpi.com/2313-0105/11/9/327)
