@@ -84,7 +84,8 @@
 }
 
 .content a {
-    color: var(--primary-color);
+    /* --primary-color koyu zeminde metin için yeterli kontrastı vermiyor */
+    color: #60a5fa;
     text-decoration: underline;
 }
 
