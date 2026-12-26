@@ -85,8 +85,8 @@ export const pages = [
     {
         path: '/vocabulary',
         component: 'Vocabulary',
-        title: 'Teknik Sözlük',
-        description: 'Otomotiv teknik sözlüğü: eksantrik mili, krank mili, turboşarj, ABS, diferansiyel ve diğer terimlerin İngilizce karşılıkları ve açıklamaları.',
+        title: 'Teknoloji Sözlüğü',
+        description: 'Otomotiv terimleri sözlüğü: motor, şanzıman, fren, elektrikli araç, yazılım ve ADAS terimlerinin İngilizce karşılıkları, kısa açıklamaları ve teknik detayları.',
     },
     {
         path: '/simulasyonlar',

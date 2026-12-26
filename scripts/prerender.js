@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 
-const { routes, notFoundPage, render, renderHead, SITE_URL } =
+const { routes, notFoundPage, render, renderHead, SITE_URL, SOURCES, TERMS } =
   await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 
 const TITLE = '<title>Otomotiv Teknolojileri</title>'
@@ -24,6 +24,27 @@ for (const field of ['title', 'description']) {
       throw new Error(`${page.path} ve ${seen.get(page[field])} aynı ${field} değerini kullanıyor`)
     }
     seen.set(page[field], page.path)
+  }
+}
+
+const termIds = new Set()
+for (const term of TERMS) {
+  const fail = (message) => { throw new Error(`glossary.js, "${term.id}": ${message}`) }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(term.id)) fail('id yalnızca a-z, rakam ve tire içerebilir')
+  if (termIds.has(term.id)) fail('bu id birden fazla kez kullanılmış')
+  termIds.add(term.id)
+  for (const field of ['tr', 'en', 'desc', 'detail']) {
+    if (!term[field]) fail(`"${field}" alanı eksik`)
+  }
+  if (!SOURCES[term.source]) fail(`kaynak bulunamadı: ${term.source}`)
+}
+for (const { id, related = [] } of TERMS) {
+  const missing = related.find((other) => !termIds.has(other))
+  if (missing) throw new Error(`glossary.js, "${id}": ilgili terim bulunamadı: ${missing}`)
+}
+for (const { id, link } of TERMS) {
+  if (link && !routes.some((route) => route.path === link.to)) {
+    throw new Error(`glossary.js, "${id}": sitede böyle bir sayfa yok: ${link.to}`)
   }
 }
 

@@ -26,3 +26,20 @@ https://otomotivteknolojileri.com sitesinin kaynak kodu (React + Vite).
 4. `npm run dev` ile kontrol edin, ardından `npm run build` çalıştırın. Hatalı bir alan varsa build, dosya adını söyleyerek durur.
 
 Rota, `/blogs` kartı ve sitemap kaydı kendiliğinden oluşur. JSX ile yazılmış sayfaların bilgileri `src/content/pages.js` dosyasındadır.
+
+## Sözlüğe terim ekleme
+
+Sözlük (`/vocabulary`) `src/content/glossary.js` dosyasından beslenir. İlgili kategorinin `terms` listesine bir kayıt ekleyin:
+
+| Alan | Açıklama |
+| --- | --- |
+| `id` | Terimin adresi, ör. `abs` → `/vocabulary#abs`. Küçük harf (a-z), rakam ve tire |
+| `tr`, `en` | Türkçe ve İngilizce adı |
+| `abbr` | Kısaltma (isteğe bağlı) |
+| `desc` | Herkesin anlayacağı kısa açıklama |
+| `detail` | Teknik ayrıntı |
+| `source` | Aynı dosyadaki `SOURCES` listesinden bir anahtar. Resmî kurum, standart, hakemli yayın veya üretici teknik belgesi olsun; haber sitesi kullanılmaz |
+| `related` | İlgili terimlerin `id` değerleri (isteğe bağlı) |
+| `link` | Sitedeki ilgili yazı veya simülasyon (isteğe bağlı) |
+
+Sayaçlar, harf dizini ve arama kendiliğinden güncellenir. `npm run build`, tekrarlanan `id`, eksik alan ve karşılığı olmayan kaynak ya da ilgili terim bulursa durur.

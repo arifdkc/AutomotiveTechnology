@@ -1,104 +1,155 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import style from './vocabulary.module.css';
+import { ALPHABET, CATEGORIES, SOURCES, TERMS, firstLetter, searchTerms } from '../../content/glossary';
+
+const termById = new Map(TERMS.map((term) => [term.id, term]));
+
+const TermCard = ({ term, showCategory, onOpenRelated }) => {
+  const source = SOURCES[term.source];
+
+  return (
+    <article id={term.id} className={style.card}>
+      <div className={style.cardHeader}>
+        <h3 className={style.termTr}>{term.tr}</h3>
+        {term.abbr && <span className={style.abbr}>{term.abbr}</span>}
+      </div>
+      <p className={style.termEn} lang="en">{term.en}</p>
+      <p className={style.termDesc}>{term.desc}</p>
+      {showCategory && <p className={style.categoryTag}>{term.categoryName}</p>}
+
+      <details className={style.details}>
+        <summary>Teknik detay</summary>
+        <p>{term.detail}</p>
+
+        {term.link && (
+          <p><a href={term.link.to} className={style.textLink}>{term.link.label}</a></p>
+        )}
+
+        {term.related?.length > 0 && (
+          <div className={style.related}>
+            <span>İlgili terimler:</span>
+            {term.related.map((id) => (
+              <Link key={id} to={`#${id}`} onClick={onOpenRelated} className={style.relatedLink}>
+                {termById.get(id).tr}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        <p className={style.source}>
+          Kaynak: <a href={source.url} target="_blank" rel="noopener noreferrer" className={style.textLink}>{source.title}</a>
+        </p>
+      </details>
+    </article>
+  );
+};
 
 const Vocabulary = () => {
-  // Sözlük Verisi
-  const [terms] = useState([
-    {
-      tr: "Eksantrik Mili",
-      en: "Camshaft",
-      desc: "Supapların açılma ve kapanma zamanlamasını kontrol eden, motorun üst kısmında bulunan mil.",
-      category: "Motor"
-    },
-    {
-      tr: "Krank Mili",
-      en: "Crankshaft",
-      desc: "Pistonlardan gelen doğrusal hareketi dairesel harekete çeviren ana motor mili.",
-      category: "Motor"
-    },
-    {
-      tr: "Turboşarj",
-      en: "Turbocharger",
-      desc: "Egzoz gazlarının enerjisini kullanarak silindirlere basınçlı hava gönderen sistem.",
-      category: "Performans"
-    },
-    {
-      tr: "ABS",
-      en: "Anti-lock Braking System",
-      desc: "Frenleme sırasında tekerleklerin kilitlenmesini önleyerek direksiyon hakimiyetini koruyan sistem.",
-      category: "Güvenlik"
-    },
-    {
-      tr: "Diferansiyel",
-      en: "Differential",
-      desc: "Motor gücünü tekerleklere ileten ve virajlarda tekerleklerin farklı hızlarda dönmesini sağlayan dişli kutusu.",
-      category: "Aktarma"
-    },
-    {
-      tr: "Enjektör",
-      en: "Injector",
-      desc: "Yakıtı yüksek basınçla yanma odasına veya manifolda püskürten elektromekanik parça.",
-      category: "Yakıt Sistemi"
-    },
-    {
-      tr: "Şasi",
-      en: "Chassis",
-      desc: "Aracın motor, aktarma organları ve karoserinin monte edildiği temel iskelet yapısı.",
-      category: "Gövde"
-    },
-    {
-      tr: "Manifold",
-      en: "Manifold",
-      desc: "Silindirlere hava girişini (emme) veya gaz çıkışını (egzoz) sağlayan boru sistemi.",
-      category: "Motor"
-    }
-  ]);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const [letter, setLetter] = useState(null);
+  const { hash, key } = useLocation();
 
-  const [searchTerm, setSearchTerm] = useState("");
+  // /vocabulary#abs adresi ilgili terimi açar ve ekrana getirir
+  useEffect(() => {
+    const card = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!card) return;
+    const details = card.querySelector('details');
+    if (details) details.open = true;
+    card.scrollIntoView({ block: 'start' });
+  }, [hash, key]);
 
-  const filteredTerms = terms.filter(item =>
-    item.tr.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    item.en.toLowerCase().includes(searchTerm.toLowerCase())
+  const clearFilters = () => {
+    setQuery('');
+    setCategory('all');
+    setLetter(null);
+  };
+
+  const results = searchTerms(query).filter((term) =>
+    (category === 'all' || term.category === category) && (!letter || firstLetter(term) === letter));
+
+  // Arama ve harf seçiminde tek liste, diğer durumda kategori başlıklarıyla göster
+  const isFlat = query.trim() !== '' || letter !== null;
+  const isFiltered = isFlat || category !== 'all';
+
+  const renderCards = (terms) => (
+    <div className={style.grid}>
+      {terms.map((term) => (
+        <TermCard key={term.id} term={term} showCategory={isFlat} onOpenRelated={clearFilters} />
+      ))}
+    </div>
   );
 
   return (
     <div className={style.vocabularyPage}>
-      <header>
-        <h1><i className="fa-solid fa-gear"></i> Otomotiv Teknolojileri Teknik Sözlük</h1>
-        <p>Automotive Technology Technical Dictionary</p>
-      </header>
+      <section className={style.hero}>
+        <h1>Teknoloji Sözlüğü</h1>
+        <p>{CATEGORIES.length} kategoride {TERMS.length} otomotiv terimi: kısa açıklama, teknik detay ve kaynağıyla.</p>
 
-      <div className={style.searchContainer}>
         <div className={style.searchBox}>
+          <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
           <input
-            type="text"
-            placeholder="Terim ara (Örn: Krank, ABS, Turbo)..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            type="search"
+            aria-label="Sözlükte ara"
+            placeholder="Terim ara: krank, ABS, torque..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
           />
-          <i className="fa-solid fa-magnifying-glass"></i>
         </div>
-      </div>
+      </section>
 
-      <div className={style.gridContainer}>
-        <div className={style.dictionaryGrid}>
-          {filteredTerms.length > 0 ? (
-            filteredTerms.map((term, index) => (
-              <div key={index} className={style.vocabCard}>
-                <div className={style.termHeader}>
-                  <h3 className={style.termTr}>{term.tr}</h3>
-                  <h4 className={style.termEn}>{term.en}</h4>
-                </div>
-                <p className={style.termDesc}>{term.desc}</p>
-                <span className={style.categoryTag}><i className="fa-solid fa-tag" ></i>{term.category}</span>
-              </div>
-            ))
-          ) : (
-            <p className={style.noResult}>
-              Aradığınız terim bulunamadı.
-            </p>
+      <div className="container">
+        <div className={style.categories} role="group" aria-label="Kategoriler">
+          {[{ id: 'all', name: 'Tümü', icon: 'fa-layer-group', terms: TERMS }, ...CATEGORIES].map(({ id, name, icon, terms }) => (
+            <button
+              key={id}
+              type="button"
+              className={style.categoryBtn}
+              aria-pressed={category === id}
+              onClick={() => setCategory(id)}
+            >
+              <i className={`fa-solid ${icon}`} aria-hidden="true"></i>
+              {name}
+              <span className={style.count}>{terms.length}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className={style.letters} role="group" aria-label="Harfe göre">
+          {ALPHABET.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className={style.letterBtn}
+              aria-pressed={letter === item}
+              onClick={() => setLetter(letter === item ? null : item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className={style.status}>
+          <p role="status">{isFiltered ? `${results.length} terim bulundu` : `${TERMS.length} terim listeleniyor`}</p>
+          {isFiltered && (
+            <button type="button" className={style.clearBtn} onClick={clearFilters}>Filtreleri temizle</button>
           )}
         </div>
+
+        {results.length === 0 && (
+          <p className={style.noResult}>Aradığınız terim bulunamadı. Başka bir yazımla veya İngilizce adıyla deneyin.</p>
+        )}
+
+        {isFlat ? renderCards(results) : CATEGORIES
+          .filter(({ id }) => category === 'all' || category === id)
+          .map(({ id, name, icon, summary }) => (
+            <section key={id} className={style.group} aria-labelledby={`kategori-${id}`}>
+              <h2 id={`kategori-${id}`}><i className={`fa-solid ${icon}`} aria-hidden="true"></i> {name}</h2>
+              <p className={style.groupSummary}>{summary}</p>
+              {renderCards(results.filter((term) => term.category === id))}
+            </section>
+          ))}
       </div>
     </div>
   );

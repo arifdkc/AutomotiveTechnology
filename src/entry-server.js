@@ -7,6 +7,7 @@ import App from './App'
 export { routes } from './content'
 export { notFoundPage } from './content/pages'
 export { SITE_URL, renderHead } from './content/head'
+export { SOURCES, TERMS } from './content/glossary'
 
 export const render = (location) => renderToString(
   createElement(StrictMode, null,
