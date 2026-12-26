@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://otomotivteknolojileri.com/sitemap.xml
