@@ -23,7 +23,7 @@ const Simulasyonlar = () => {
             excerpt: "Araç içi iletişim ağı olan CAN Bus sisteminin nasıl çalıştığını, veri paketlerinin nasıl iletildiğini ve bileşenlerin etkileşimini gösteren simülasyon.",
             category: "simülasyon",
             date: "1 Mart 2026",
-            image: "canbus.png",
+            image: "/canbus.webp",
             link: "/simulasyonlar/can-simulator"
         }
     ];

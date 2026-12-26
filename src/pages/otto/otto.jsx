@@ -101,7 +101,7 @@ const Otto = () => {
               <h3>1. Emme Zamanı (Intake)</h3>
               <div className={style.card}>
                 <p>Piston aşağı inerken (Üst Ölü Noktadan Alt Ölü Noktaya) silindir içinde vakum oluşur. Emme supabı açıktır. Benzinli motorlarda hava-yakıt karışımı, dizel motorlarda ise sadece hava silindir içine emilir.</p>
-                <img src="/emme.png" alt="emme zamanı" />
+                <img loading="lazy" src="/emme.webp" alt="emme zamanı" />
               </div>
             </div>
           )}
@@ -111,7 +111,7 @@ const Otto = () => {
               <h3>2. Sıkıştırma Zamanı (Compression)</h3>
               <div className={style.card}>
                 <p>Emme ve egzoz supapları kapanır. Piston yukarı çıkarak içerideki karışımı veya havayı sıkıştırır. Bu işlem sırasında basınç ve sıcaklık hızla artar. Bu süreç termodinamikte "adyabatik" (ısı alışverişsiz) olarak modellenir..</p>
-                <img src="/sikistirma.png" alt="sıkıştırma zamanı" className={style.responsiveImg} />
+                <img loading="lazy" src="/sikistirma.webp" alt="sıkıştırma zamanı" className={style.responsiveImg} />
               </div>
             </div>
           )}
@@ -121,7 +121,7 @@ const Otto = () => {
               <h3>3. Ateşleme ve Genleşme (Ignition & Power)</h3>
               <div className={style.card}>
                 <p><strong>Motorun güç ürettiği tek zamandır.</strong> Piston tepe noktadayken; benzinli motorda buji çakar, dizel motorda yakıt püskürtülür. Oluşan patlama ile piston büyük bir kuvvetle aşağı itilir. Kimyasal enerji hareket enerjisine dönüşür.</p>
-                <img src="/patlama.png" alt="yanma zamanı" style={{ maxHeight: '400px' }} className={style.responsiveImg} />
+                <img loading="lazy" src="/patlama.webp" alt="yanma zamanı" style={{ maxHeight: '400px' }} className={style.responsiveImg} />
               </div>
             </div>
           )}
@@ -131,7 +131,7 @@ const Otto = () => {
               <h3>4. Egzoz Zamanı (Exhaust)</h3>
               <div className={style.card}>
                 <p>Genleşme bittikten sonra piston tekrar yukarı çıkar. Egzoz supabı açılır ve yanmış atık gazlar pistonun itme kuvvetiyle egzoz manifoldundan dışarı atılır. Döngü tamamlanır.</p>
-                <img src="/egzoz.png" alt="egzoz zamanı" className={style.responsiveImg} />
+                <img loading="lazy" src="/egzoz.webp" alt="egzoz zamanı" className={style.responsiveImg} />
               </div>
             </div>
           )}

@@ -1,53 +1,9 @@
 import React, { useState } from 'react';
 import styles from './blogs.module.css';
+import { blogPosts } from '../../content';
+import { CATEGORIES, formatDate } from '../../content/blogMeta';
 
 const Blogs = () => {
-    // Sample blog data
-    const blogPosts = [
-        {
-            id: 1,
-            title: "Audi quattro ve BMW xDrive Karşılaştırması",
-            excerpt: "Audi quattro mu BMW xDrive mi? Hangisi en iyi dört çeker sistemi? ",
-            category: "karşılaştırma",
-            date: "15 Haziran 2025",
-            image: "/audi_and_bmw.png",
-            link: "/blogs/quattro-vs-xdrive"
-        },
-        {
-            id: 2,
-            title: "Otto motor nedir?",
-            excerpt: "Otto motor, içten yanmalı motorların en yaygın türlerinden biridir. Silindir içinde yakıt-hava karışımının sıkıştırılması ve ateşlenmesi prensibine dayanır.",
-            category: "nedir",
-            date: "10 Temmuz 2025",
-            image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80",
-            link: "/blogs/otto"
-        },
-        {
-            id: 3,
-            title: "wankel motor nedir?",
-            excerpt: "Wankel motor, içten yanmalı motorların farklı bir türüdür. Silindir yerine rotor kullanır.",
-            category: "nedir",
-            date: "15 Temmuz 2025",
-            image: "/wankel-motor.png",
-            link: "/blogs/wankel"
-        },
-        {
-            id: 4,
-            title: "Yakıt Tasarrufu Rehberi",
-            excerpt: "Depoyu Daha Geç Boşaltmanın Sandığınızdan Daha Kolay Yolları",
-            category: "rehber",
-            date: "13 Şubat 2025",
-            image: "/tasaruf_img.png",
-            link: "/blogs/yakit_tasarrufu"
-        }
-    ];
-
-    const categoryLabels = {
-        'nedir': 'Nedir',
-        'karşılaştırma': 'Karşılaştırma',
-        'rehber': 'Rehber',
-    };
-
     const [activeFilter, setActiveFilter] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
 
@@ -119,15 +75,15 @@ const Blogs = () => {
                 {/* Blog Grid */}
                 <div className={styles.blogGrid}>
                     {filteredPosts.length > 0 ? (
-                        filteredPosts.map(post => (
-                            <article key={post.id} className={styles.blogCard}>
-                                <img src={post.image} alt={post.title} className={styles.cardImg} />
+                        filteredPosts.map((post, index) => (
+                            <article key={post.link} className={styles.blogCard}>
+                                <img loading={index < 3 ? 'eager' : 'lazy'} src={post.image} alt={post.title} className={styles.cardImg} />
                                 <div className={styles.cardContent}>
-                                    <span className={styles.cardCategory}>{categoryLabels[post.category]}</span>
+                                    <span className={styles.cardCategory}>{CATEGORIES[post.category]}</span>
                                     <h3 className={styles.cardTitle}>{post.title}</h3>
                                     <p className={styles.cardExcerpt}>{post.excerpt}</p>
                                     <div className={styles.cardMeta}>
-                                        <span className={styles.cardDate}><i className="far fa-calendar-alt"></i> {post.date}</span>
+                                        <span className={styles.cardDate}><i className="far fa-calendar-alt"></i> {formatDate(post.date)}</span>
                                         <a href={post.link} className={styles.readMore}>Devamını Oku <i className="fas fa-arrow-right"></i></a>
                                     </div>
                                 </div>

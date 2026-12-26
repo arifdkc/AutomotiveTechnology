@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import styles from './wankel.module.css'; // CSS modülünü içe aktar
+import styles from './Wankel.module.css'; // CSS modülünü içe aktar
 import { NavLink } from 'react-router-dom';
 
 
@@ -32,7 +32,7 @@ const Wankel = () => {
 
 
         <div className={styles.image}>
-          <img src="/wankel-motor.png" alt="Wankel Motoru" />
+          <img loading="lazy" src="/wankel-motor.webp" alt="Wankel Motoru" />
         </div>
 
         <div className={styles.techGrid}>
@@ -92,7 +92,7 @@ const Wankel = () => {
               </div>
             </div>
             <div className={styles.image}>
-              <img src="/wankel_aşama.png" alt="Wankel Çevrimi" style={{ marginTop: '40px', borderRadius: '12px' }} />
+              <img loading="lazy" src="/wankel_asama.webp" alt="Wankel Çevrimi" style={{ marginTop: '40px', borderRadius: '12px' }} />
             </div>
           </div>
         </section>

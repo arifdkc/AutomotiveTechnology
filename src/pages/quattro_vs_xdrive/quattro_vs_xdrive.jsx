@@ -28,11 +28,11 @@ const QuattroVsXDrive = () => {
 
         <div className={styles.carImages}>
           <div className={styles.audiCar}>
-            <img src="/2022_Audi_A4.jpg" alt="Audi A4 Quattro" />
+            <img src="/2022_Audi_A4.webp" alt="Audi A4 Quattro" />
             <div className={styles.carLabel}>AUDI QUATTRO</div>
           </div>
           <div className={styles.bmwCar}>
-            <img src="/BMW-M3-Competition-xDrive-5.jpg" alt="BMW M3 xDrive" />
+            <img src="/BMW-M3-Competition-xDrive-5.webp" alt="BMW M3 xDrive" />
             <div className={styles.carLabel}>BMW xDRIVE</div>
           </div>
         </div>
@@ -72,7 +72,7 @@ const QuattroVsXDrive = () => {
                         durumlarda daha
                         "öngörülebilir" ve dayanıklı kabul edilir. Ancak kesin tork yönlendirmede
                         elektronik kontrollü kavramalara göre daha sınırlı olabilir.</p>
-                      <img src="torsen_diferansiyel.jpeg" alt=""></img>
+                      <img loading="lazy" src="/torsen_diferansiyel.jpeg" alt=""></img>
                     </div>
 
                   </div>
@@ -152,7 +152,7 @@ const QuattroVsXDrive = () => {
                   </div>
                 </div>
                 <div className={styles.systemImage}>
-                  <img src="/quatro_system.jpg" alt="Audi Quattro Sistem" />
+                  <img loading="lazy" src="/quatro_system.jpg" alt="Audi Quattro Sistem" />
                   <div className={styles.imageCaption}>Audi Quattro Haldex Diferansiyel Sistemi</div>
                 </div>
 
@@ -226,12 +226,12 @@ const QuattroVsXDrive = () => {
                 </div>
 
                 <div className={styles.systemImage}>
-                  <img src="/xdrive_system.png" alt="BMW xDrive Sistem" />
+                  <img loading="lazy" src="/xdrive_system.webp" alt="BMW xDrive Sistem" />
                   <div className={styles.imageCaption}>BMW xDrive Elektronik Kontrollü Sistem</div>
                 </div>
               </div>
               <div className={styles.brandLogos}>
-                <img src="/audi_and_bmw.png" alt="Audi ve BMW Logoları" />
+                <img loading="lazy" src="/audi_and_bmw.webp" alt="Audi ve BMW Logoları" />
                 <div className={styles.logosCaption}>İki Efsanevi Alman Mühendisliği</div>
               </div>
             </div>
@@ -429,7 +429,7 @@ const QuattroVsXDrive = () => {
                   Her iki sistem de kendi alanında üst düzey başarı sunar.
                 </p>
 
-                <p class="highlight">
+                <p className="highlight">
                   “En iyi çekiş sistemi yoktur, amaca en uygun çekiş sistemi vardır.”
                 </p>
               </div>

@@ -8,7 +8,7 @@ const CanBus = () => {
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add(styles.visible);
+                        entry.target.classList.remove(styles.pending);
                     }
                 });
             },
@@ -16,7 +16,12 @@ const CanBus = () => {
         );
 
         const elements = document.querySelectorAll(`.${styles.animate}`);
-        elements.forEach((el) => observer.observe(el));
+        elements.forEach((el) => {
+            // İlk ekrandaki içerik gizlenmez; ön-render edilen metin yanıp sönmesin
+            if (el.getBoundingClientRect().top < window.innerHeight) return;
+            el.classList.add(styles.pending);
+            observer.observe(el);
+        });
 
         return () => observer.disconnect();
     }, []);

@@ -57,16 +57,14 @@
     position: relative;
 }
 
-/* Scroll Animation Base */
+/* Scroll Animation Base: içerik varsayılan olarak görünür, gizlemeyi yalnızca JS yapar */
 .animate {
-    opacity: 0;
-    transform: translateY(30px);
     transition: all 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.animate.visible {
-    opacity: 1;
-    transform: translateY(0);
+.animate.pending {
+    opacity: 0;
+    transform: translateY(30px);
 }
 
 /* Hero Section */

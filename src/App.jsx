@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Otto from './pages/otto/otto';
 import Wankel from './pages/wankel/wankel';
 import Piston_sim from './pages/piston_simulasyonu/piston_simulasyonu';
@@ -13,36 +14,40 @@ import Yakit from './pages/yakıt_tasarufu/yakıt_tasarufu'
 import CanBus from './pages/canBus/CanBus';
 import CanSimulator from './pages/CanSimulator/CanSimulator';
 import Simulasyonlar from './pages/simulasyonlar/simulasyonlar';
+import BlogPost from './pages/blogPost/BlogPost';
+import { routes, findPage } from './content';
+import { applyHead } from './content/head';
 
+// src/content/pages.js içindeki "component" adlarının karşılığı
+const components = {
+  Home, Blogs, Otto, Wankel, Awd, Yakit, CanBus, Vocabulary,
+  Simulasyonlar, Piston_sim, CanSimulator, BlogPost,
+};
 
 function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    applyHead(findPage(pathname));
+  }, [pathname]);
+
   return (
-    <Router>
-      <div className="app-container">
-        <Navbar />
+    <div className="app-container">
+      <Navbar />
 
-        <main className="content">
-          <Routes>
+      <main className="content">
+        <Routes>
+          {routes.map((page) => {
+            const Page = components[page.component];
+            return <Route key={page.path} path={page.path} element={<Page page={page} />} />;
+          })}
 
-            <Route path="/" element={<Home />} />
-            <Route path="/blogs/otto" element={<Otto />} />
-            <Route path="/blogs/wankel" element={<Wankel />} />
-            <Route path="/simulasyonlar/piston-simulasyonu" element={<Piston_sim />} />
-            <Route path="/blogs/quattro-vs-xdrive" element={<Awd />} />
-            <Route path="/vocabulary" element={<Vocabulary />} />
-            <Route path="/blogs/yakit_tasarrufu" element={<Yakit />} />
-            <Route path="/blogs" element={<Blogs />} />
-            <Route path="/blogs/can-bus" element={<CanBus />} />
-            <Route path="/simulasyonlar/can-simulator" element={<CanSimulator />} />
-            <Route path="/simulasyonlar" element={<Simulasyonlar />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
 
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-
-        <Footer /> {/* Footer artık her sayfada otomatik görünecek */}
-      </div>
-    </Router>
+      <Footer /> {/* Footer artık her sayfada otomatik görünecek */}
+    </div>
   );
 }
 

@@ -1,9 +1,22 @@
-import React from 'react';
-import styles from './Footer.module.css'; // 1. CSS Modülünü içeri alıyoruz
+import React, { useSyncExternalStore } from 'react';
+import styles from './footer.module.css'; // 1. CSS Modülünü içeri alıyoruz
+import { config } from '@fortawesome/fontawesome-svg-core'
+import '@fortawesome/fontawesome-svg-core/styles.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 import { faGlobe } from '@fortawesome/free-solid-svg-icons'
+
+// CSS yukarıda statik yükleniyor; simgeler JS çalışmadan da doğru boyutta görünür
+config.autoAddCss = false;
+
+const subscribe = () => () => {};
+const getYear = () => new Date().getFullYear();
+// HTML build yılında üretilir; hydration aynı yılla başlar, sonra güncel yıla geçer
+const getBuildYear = () => import.meta.env.BUILD_YEAR;
+
 const Footer = () => {
+  const year = useSyncExternalStore(subscribe, getYear, getBuildYear);
+
   return (
     <footer className={styles.footer}> {/* 2. className="footer" yerine styles.footer */}
       <div className={styles.container}>
@@ -31,7 +44,7 @@ const Footer = () => {
         </div>
         <div className={styles.footerCopyright}>
           <p>
-            ©{new Date().getFullYear()} Automotive Technologies Blog created by <a href="https://arifemredikici.com/">Arif Emre Dikici</a> - Tüm hakları saklıdır.
+            ©{year} Automotive Technologies Blog created by <a href="https://arifemredikici.com/">Arif Emre Dikici</a> - Tüm hakları saklıdır.
           </p>
         </div>
       </div>

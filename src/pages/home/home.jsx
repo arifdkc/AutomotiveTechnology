@@ -12,7 +12,7 @@ const Home = () => { // Dosya adıyla uyumlu isim (Home) daha iyidir
           <p>Elektrikli araç teknolojileri, teknolojik gelişmeler ve araç içi yazılım çözümleri üzerine teknik analizler.</p>
           <div className={styles.heroButtons}> {/* Module içinden alıyoruz */}
             <Link to="/blogs" className={`${styles.btn} ${styles.btnPrimary}`}>Keşfet</Link>
-            <Link to="/piston-simulasyonu" className={`${styles.btn} ${styles.btnSecondary}`}>Simülasyonlar</Link>
+            <Link to="/simulasyonlar" className={`${styles.btn} ${styles.btnSecondary}`}>Simülasyonlar</Link>
           </div>
         </div>
       </header>
@@ -53,7 +53,7 @@ const Home = () => { // Dosya adıyla uyumlu isim (Home) daha iyidir
       <section id="yazilim" className={`${styles.section} ${styles.bgDarker}`}>
         <div className={`container ${styles.splitLayout}`}>
           <div className={styles.splitImage}>
-            <img src="/otomotiv_yazılımı.png" alt="Automotive Software" className={styles.responsiveImg} />
+            <img loading="lazy" src="/otomotiv_yazilimi.webp" alt="Automotive Software" className={styles.responsiveImg} />
           </div>
           <div className={styles.splitContent}>
             <h2>Yazılım ve Otomotivin Kesişimi</h2>

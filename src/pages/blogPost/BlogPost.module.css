@@ -1,0 +1,158 @@
+/* Markdown yazı sayfası */
+.blogPost {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 100px 0 60px;
+}
+
+.header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.header h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    overflow-wrap: break-word;
+}
+
+.category {
+    display: inline-block;
+    background-color: rgba(52, 152, 219, 0.1);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    max-height: 400px;
+    object-fit: cover;
+    margin: 0 auto 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.content h2,
+.content h3,
+.content h4 {
+    line-height: 1.3;
+    margin: 40px 0 15px;
+}
+
+.content p,
+.content ul,
+.content ol,
+.content blockquote {
+    margin-bottom: 20px;
+}
+
+.content ul,
+.content ol {
+    padding-left: 25px;
+}
+
+.content ul {
+    list-style: disc;
+}
+
+.content a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.content blockquote {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 20px;
+    color: var(--text-muted);
+}
+
+.content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.content code {
+    background-color: var(--bg-card);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.95em;
+}
+
+.content pre {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.content pre code {
+    background: none;
+    padding: 0;
+}
+
+/* Tablolar build sırasında .table-scroll içine alınır, dar ekranda kendi içinde kayar */
+.content :global(.table-scroll) {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+/* Diğer sayfaların genel tablo kuralları burada da geçerli; renkler bu yüzden açıkça verilir */
+.content table {
+    margin: 0;
+    overflow-wrap: normal;
+}
+
+.content table th,
+.content table td {
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.content table thead th {
+    background-color: var(--primary-color);
+}
+
+.content table tbody tr {
+    background-color: var(--bg-dark);
+}
+
+.content table tbody tr:nth-child(even) {
+    background-color: var(--bg-card);
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+}

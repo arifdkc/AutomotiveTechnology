@@ -77,6 +77,7 @@ const Simulation = () => {
 
   return (
     <div className={styles.simulationPage}> {/* className={styles.className} formatına dikkat */}
+      <h1 className={styles.srOnly}>Piston Simülasyonu</h1>
 
       <div className={styles.controls}>
         <button className={styles.btnStart} onClick={() => setIsRunning(true)} disabled={isRunning}>Başlat</button>
