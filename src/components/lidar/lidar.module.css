@@ -1,0 +1,21 @@
+.scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Dar ekranda metin aracın üstüne geldiği için kendi aracımız çizilmez */
+@media (max-width: 900px) {
+    .scene {
+        height: 400px;
+    }
+
+    .scene text {
+        font-size: 24px;
+    }
+
+    .ownCar {
+        display: none;
+    }
+}

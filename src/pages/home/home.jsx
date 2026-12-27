@@ -1,72 +1,144 @@
-import React from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './home.module.css';
+import LidarScene from '../../components/lidar/LidarScene';
+import Engine from '../../components/engine/Engine';
+import { blogPosts } from '../../content';
+import { formatDate } from '../../content/blogMeta';
+import { CATEGORIES, TERMS } from '../../content/glossary';
 
-const Home = () => { // Dosya adıyla uyumlu isim (Home) daha iyidir
+const SENSORS = [
+  { id: 'lidar', name: 'Lidar', desc: 'Lazer darbeleriyle çevrenin üç boyutlu nokta bulutunu çıkarır.' },
+  { id: 'radar', name: 'Radar', desc: 'Radyo dalgalarıyla mesafeyi ve hızı ölçer.' },
+  { id: 'camera', name: 'Kamera', desc: 'Araç, yaya ve şerit gibi nesneleri tanımaya yarar.' },
+];
+
+const OTTO = '/blogs/otto'; // etkileşimli kesitle ayrıca tanıtılıyor
+
+const [featuredGuide, ...otherGuides] = blogPosts.filter((post) => post.audience === 'rehber');
+const articles = blogPosts.filter((post) => post.audience === 'teknik' && post.link !== OTTO).slice(0, 3);
+
+const SectionHead = ({ title, text, to, linkText }) => (
+  <div className={styles.sectionHead}>
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <Link to={to}>{linkText}</Link>
+  </div>
+);
+
+const Home = () => {
+  const [sensors, setSensors] = useState({ lidar: true, radar: true, camera: true });
+  const toggle = (id) => setSensors((current) => ({ ...current, [id]: !current[id] }));
+
   return (
     <>
-      {/* Hero Section */}
-      <header className={styles.hero}>
-        <div className={styles.heroContent}>
-          <h1>Geleceğin Otomotiv <span className={styles.highlight}>Mimarisi</span></h1>
-          <p>Elektrikli araç teknolojileri, teknolojik gelişmeler ve araç içi yazılım çözümleri üzerine teknik analizler.</p>
-          <div className={styles.heroButtons}> {/* Module içinden alıyoruz */}
-            <Link to="/blogs" className={`${styles.btn} ${styles.btnPrimary}`}>Keşfet</Link>
-            <Link to="/simulasyonlar" className={`${styles.btn} ${styles.btnSecondary}`}>Simülasyonlar</Link>
+      <section className={styles.hero}>
+        <LidarScene {...sensors} />
+        <div className={`container ${styles.heroInner}`}>
+          <div className={styles.heroText}>
+            <h1>Aracınız yolu böyle görüyor.</h1>
+            <p>
+              Elektrikli araçlar, sürüş destek sistemleri ve araç yazılımı. Günlük dille özet,
+              mühendis için teknik detay.
+            </p>
+            <div className={styles.buttons}>
+              <Link to="/rehber" className="btn btn-primary">Kullanıcı rehberi</Link>
+              <Link to="/teknik" className="btn">Teknik makaleler</Link>
+            </div>
           </div>
-        </div>
-      </header>
 
-      {/* Odak Alanları */}
-      <section id="teknolojiler" className={styles.section}>
+          <fieldset className={styles.sensors}>
+            <legend className="sr-only">Sensörleri aç veya kapat</legend>
+            {SENSORS.map(({ id, name, desc }) => (
+              <label key={id}>
+                <input type="checkbox" checked={sensors[id]} onChange={() => toggle(id)} />
+                <span><strong>{name}</strong>{desc}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </section>
+
+      <section className={styles.guides}>
         <div className="container">
-          <div className={styles.sectionTitle}>
-            <h2>Odak Alanları</h2>
-            <p>Sektörü dönüştüren temel mühendislik disiplinleri.</p>
-          </div>
-
-          <div className={styles.grid3}>
-            <div className={styles.card}>
-              <div className={styles.icon}><i className="fas fa-bolt"></i></div>
-              <h3>Elektrikli Araçlar (EV)</h3>
-              <p>BMS (Batarya Yönetim Sistemleri), yüksek voltaj güvenliği ve elektrik motoru verimlilik analizleri.</p>
-            </div>
-
-
-            <div className={styles.card}>
-              <div className={styles.icon}><i className="fas fa-bolt"></i></div>
-              <h3>Araç Yazılımları</h3>
-              <p>Teknolojik gelişmeler ve araç içi yazılım çözümleri.</p>
-            </div>
-
-            <div className={styles.card}>
-              <div className={styles.icon}><i className="fas fa-bolt"></i></div>
-              <h3>ADAS & Lidar</h3>
-              <p>Gelişmiş Sürücü Destek Sistemleri, sensör füzyonu ve lidar teknolojileri incelemeleri.</p>
+          <SectionHead
+            title="Kullanıcı rehberi" text="Aracınızı kullanırken işinize yarayacak bilgiler, sade dille."
+            to="/rehber" linkText="Rehberdeki bütün yazılar"
+          />
+          <div className={styles.guideLayout}>
+            <Link to={featuredGuide.link} className={styles.featured}>
+              <img src={featuredGuide.image} alt="" width="1600" height="1040" />
+              <h3>{featuredGuide.title}</h3>
+              <p>{featuredGuide.excerpt}</p>
+            </Link>
+            <div className={styles.guideList}>
+              {otherGuides.slice(0, 3).map(({ link, image, title, date }) => (
+                <Link key={link} to={link}>
+                  <img src={image} alt="" width="1600" height="1040" loading="lazy" />
+                  <span>
+                    <h3>{title}</h3>
+                    <time dateTime={date}>{formatDate(date)}</time>
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
-
       </section>
 
-      {/* Yazılım Bölümü */}
-      <section id="yazilim" className={`${styles.section} ${styles.bgDarker}`}>
-        <div className={`container ${styles.splitLayout}`}>
-          <div className={styles.splitImage}>
-            <img loading="lazy" src="/otomotiv_yazilimi.webp" alt="Automotive Software" className={styles.responsiveImg} />
+      <div className="theme-light">
+        <section className={styles.technical}>
+          <div className="container">
+            <SectionHead
+              title="Teknik makaleler" text="Mühendisler ve öğrenciler için çalışma prensipleri ve şemalar."
+              to="/teknik" linkText="Bütün teknik makaleler"
+            />
+            <div className={styles.engineLayout}>
+              <div>
+                <h3>Otto motorun dört zamanı</h3>
+                <p>
+                  Krank açısını kaydırın, supapların ve pistonun birlikte nasıl hareket ettiğini kesit
+                  üzerinde izleyin.
+                </p>
+                <div className={styles.buttons}>
+                  <Link to={OTTO} className="btn btn-primary">Makaleyi oku</Link>
+                  <Link to="/simulasyonlar/piston-simulasyonu" className="btn">Piston simülasyonunu aç</Link>
+                </div>
+              </div>
+              <Engine />
+            </div>
           </div>
-          <div className={styles.splitContent}>
-            <h2>Yazılım ve Otomotivin Kesişimi</h2>
-            <p>Modern araçlar tekerlekli sunuculara dönüşüyor...</p>
-            <ul className={styles.featureList}>
-              <li><i className="fas fa-check"></i> CAN Bus Veri Analizi</li>
-              <li><i className="fas fa-check"></i> Telematik Backend Mimarisi</li>
-              <li><i className="fas fa-check"></i> Mobil Entegrasyon ve API Geliştirme</li>
-            </ul>
-            <button className={`${styles.btn} ${styles.btnPrimary}`}>ÇOK YAKINDA</button>
+        </section>
+
+        <section className={`container ${styles.articles}`}>
+          {articles.map(({ link, image, title, excerpt }) => (
+            <Link key={link} to={link}>
+              <img src={image} alt="" width="1600" height="1040" loading="lazy" />
+              <h3>{title}</h3>
+              <p>{excerpt}</p>
+            </Link>
+          ))}
+        </section>
+
+        <section className={styles.glossary}>
+          <div className="container">
+            <SectionHead
+              title="Teknoloji Sözlüğü"
+              text={`${CATEGORIES.length} kategoride ${TERMS.length} terim: kısa açıklama, teknik detay ve kaynak.`}
+              to="/vocabulary" linkText="Sözlüğü aç"
+            />
+            <div className={styles.categories}>
+              {CATEGORIES.map(({ id, name, terms }) => (
+                <Link key={id} to={`/vocabulary#kategori-${id}`}>
+                  {name} <span>{terms.length}</span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 };

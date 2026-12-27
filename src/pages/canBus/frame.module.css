@@ -1,0 +1,38 @@
+.scroll {
+    overflow-x: auto;
+}
+
+.scroll .frame {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr 1.1fr 2.2fr 1fr 0.8fr 0.9fr;
+    min-width: 640px;
+    margin: 0;
+    padding: 0;
+    border: var(--edge);
+    list-style: none;
+}
+
+.frame li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+    margin: 0;
+    padding: 12px 8px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.frame li + li {
+    border-left: var(--edge);
+}
+
+.frame li:nth-child(even) {
+    background: var(--bg-soft);
+}
+
+.frame .data:nth-child(n) {
+    background: #ff4d1c;
+}

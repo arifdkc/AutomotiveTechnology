@@ -1,141 +1,94 @@
-/* DİKKAT: Bu üç kural sözlüğe özel değildir, <header> kullanan bütün sayfaları etkiler
-   (ana sayfa, blog yazıları, Wankel, CAN Bus...). Silmeden önce o sayfaları kontrol edin. */
-header {
-    background: linear-gradient(135deg, var(--bg-card), #0f172a);
-    color: white;
-    padding: 40px 20px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin-bottom: 10px;
-    margin-top: 75px;
-}
-
-header p {
-    color: #94a3b8;
-    font-size: 1.1rem;
-}
-
-/* --- Sözlük sayfası --- */
 .vocabularyPage {
-    /* --primary-color koyu zeminde metin için yeterli kontrastı vermiyor */
-    --link-color: #60a5fa;
-    min-height: 100vh;
     padding-bottom: 80px;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
 }
 
 .hero {
-    padding: 120px 20px 50px;
-    text-align: center;
-    background: linear-gradient(135deg, var(--bg-card), #0f172a);
+    padding: 64px 0 56px;
+    border-bottom: var(--edge);
+    background: var(--bg-soft);
 }
 
 .hero h1 {
-    margin-bottom: 10px;
-    font-size: 2.8rem;
-    line-height: 1.2;
+    font-size: clamp(38px, 4.4vw, 60px);
+    line-height: 1.04;
+    letter-spacing: var(--tracking);
 }
 
 .hero p {
-    max-width: 640px;
-    margin: 0 auto 30px;
-    font-size: 1.1rem;
-    color: var(--text-muted);
-}
-
-.searchBox {
-    position: relative;
-    max-width: 640px;
-    margin: 0 auto;
-}
-
-.searchBox i {
-    position: absolute;
-    left: 22px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
+    margin: 16px 0 28px;
+    font-size: 19px;
+    color: var(--muted);
 }
 
 .searchBox input {
     width: 100%;
-    padding: 16px 22px 16px 54px;
-    border: 1px solid var(--border-color);
-    border-radius: 30px;
-    background-color: var(--bg-dark);
-    color: var(--text-main);
+    max-width: 640px;
+    min-height: 60px;
+    padding: 0 20px;
+    border: var(--edge);
+    border-radius: 0;
+    background: #fff;
+    color: var(--text);
     font: inherit;
-    font-size: 1.05rem;
+    font-size: 19px;
 }
 
 .searchBox input::placeholder {
-    color: var(--text-muted);
+    color: var(--faint);
+    opacity: 1;
 }
 
-.vocabularyPage :is(input, button, a, summary):focus-visible {
-    outline: 2px solid var(--link-color);
-    outline-offset: 2px;
-}
-
-/* Filtreler. Genel "button" kuralları (piston simülasyonu) burada da geçerli,
-   bu yüzden gölge ve kayma açıkça kapatılır. */
+/* Filtreler */
 .categories {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    padding: 30px 0 20px;
+    gap: 8px;
+    padding: 32px 0 16px;
 }
 
 .categoryBtn,
 .letterBtn,
 .clearBtn {
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card);
-    color: var(--text-main);
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--text);
     font: inherit;
+    font-size: 16px;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .categoryBtn:hover,
 .letterBtn:hover,
 .clearBtn:hover {
-    transform: none;
-    box-shadow: none;
-    border-color: var(--link-color);
+    border-color: var(--text);
 }
 
 .categoryBtn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     flex-shrink: 0;
-    padding: 9px 16px;
-    border-radius: 30px;
-    font-size: 0.95rem;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .count {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
 }
 
-.categoryBtn[aria-pressed="true"],
-.letterBtn[aria-pressed="true"] {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    color: white;
+.categoryBtn[aria-pressed='true'],
+.letterBtn[aria-pressed='true'] {
+    border-color: var(--text);
+    background: var(--text);
+    color: #fff;
 }
 
-.categoryBtn[aria-pressed="true"] .count {
-    color: white;
+.categoryBtn[aria-pressed='true'] .count {
+    color: #fff;
 }
 
 .letters {
@@ -145,123 +98,109 @@ header p {
 }
 
 .letterBtn {
-    min-width: 38px;
-    height: 38px;
+    min-width: 40px;
+    height: 40px;
     padding: 0 8px;
-    border-radius: 8px;
-    font-size: 0.95rem;
 }
 
 .status {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    min-height: 38px;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
     margin: 20px 0;
-    color: var(--text-muted);
+    color: var(--faint);
 }
 
 .clearBtn {
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 0.9rem;
+    min-height: 40px;
+    padding: 0 16px;
 }
 
 .noResult {
-    padding: 50px 0;
-    text-align: center;
-    color: var(--text-muted);
+    padding: 48px 0;
+    font-size: 19px;
 }
 
 /* Terimler */
 .group {
-    margin-bottom: 50px;
+    margin-bottom: 64px;
 }
 
 .group h2 {
-    font-size: 1.6rem;
-    line-height: 1.3;
-}
-
-.group h2 i {
-    margin-right: 6px;
-    font-size: 1.3rem;
-    color: var(--link-color);
+    scroll-margin-top: 100px;
+    font-size: clamp(27px, 2.6vw, 34px);
+    line-height: 1.15;
+    letter-spacing: var(--tracking);
 }
 
 .groupSummary {
-    margin-bottom: 20px;
-    color: var(--text-muted);
+    margin: 8px 0 24px;
+    color: var(--muted);
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     align-items: start;
-    gap: 20px;
+    column-gap: 32px;
 }
 
 .card {
-    /* Sabit menünün altında kalmasın */
+    /* Yapışık menünün altında kalmasın */
     scroll-margin-top: 90px;
-    padding: 20px;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    background-color: var(--bg-card);
+    padding: 20px 0 24px;
+    border-top: var(--edge);
     overflow-wrap: break-word;
 }
 
 .card:target {
-    border-color: var(--link-color);
+    border-top: 5px solid var(--accent);
 }
 
 .cardHeader {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
 }
 
 .termTr {
     min-width: 0;
-    font-size: 1.2rem;
-    line-height: 1.3;
+    font-size: 21px;
+    line-height: 1.25;
 }
 
 .abbr {
     flex-shrink: 0;
     max-width: 50%;
-    padding: 2px 10px;
-    border-radius: 20px;
-    background-color: rgba(96, 165, 250, 0.12);
-    color: var(--link-color);
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--link);
 }
 
 .termEn {
     margin-bottom: 10px;
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--text-muted);
+    font-size: 16px;
+    color: var(--faint);
 }
 
 .categoryTag {
     margin-top: 10px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-size: 15px;
+    color: var(--faint);
 }
 
 .details {
     margin-top: 12px;
-    font-size: 0.95rem;
+    font-size: 16px;
 }
 
 .details summary {
     width: fit-content;
-    color: var(--link-color);
-    font-weight: 600;
+    padding: 6px 0;
+    color: var(--link);
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -270,42 +209,21 @@ header p {
     margin-top: 10px;
 }
 
-.textLink {
-    color: var(--link-color);
-    text-decoration: underline;
-}
-
 .related {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-}
-
-.relatedLink {
-    color: var(--text-main);
-    padding: 2px 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    font-size: 0.85rem;
-}
-
-.relatedLink:hover {
-    border-color: var(--link-color);
+    gap: 4px 14px;
 }
 
 .source {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-size: 15px;
+    color: var(--faint);
 }
 
 @media (max-width: 768px) {
     .hero {
-        padding: 100px 20px 35px;
-    }
-
-    .hero h1 {
-        font-size: 2rem;
+        padding: 40px 0 36px;
     }
 
     /* Dar ekranda filtreler tek satırda yana kayar */

@@ -45,7 +45,8 @@ const CanSimulator = () => {
 
         const id = Date.now() + Math.random();
         // Görsel otobüs animasyonu için
-        const newMsg = { id, source, priority, ecu };
+        const top = Math.random() > 0.5 ? '25px' : '95px'; // H veya L hattı
+        const newMsg = { id, source, priority, ecu, top };
         setMessages((prev) => [...prev, newMsg]);
 
         // Terminal Logu için
@@ -228,7 +229,7 @@ const CanSimulator = () => {
                     )}
 
                     {brakePressure >= 80 && (
-                        <div className={styles.warningBanner} style={{ color: '#00f2fe', borderColor: 'rgba(0, 242, 254, 0.5)', background: 'rgba(0, 242, 254, 0.1)' }}>
+                        <div className={styles.warningBanner} style={{ color: '#ffb21a', borderColor: 'rgba(255, 178, 26, 0.5)', background: 'rgba(255, 178, 26, 0.1)' }}>
                             <AlertTriangle size={24} />
                             <span>ABS Aktif: Sert Fren Algılandı! (%{brakePressure} Baskı)</span>
                         </div>
@@ -340,7 +341,7 @@ const CanSimulator = () => {
                         <div className={styles.gaugeBar}>
                             <div
                                 className={styles.gaugeFill}
-                                style={{ width: `${brakePressure}%`, background: brakePressure >= 80 ? '#00f2fe' : '#ff4757' }}
+                                style={{ width: `${brakePressure}%`, background: brakePressure >= 80 ? '#ffb21a' : '#ff4757' }}
                             ></div>
                         </div>
                     </div>
@@ -395,9 +396,7 @@ const CanSimulator = () => {
                                 <div
                                     key={msg.id}
                                     className={`${styles.canPacket} ${styles["priority" + msg.priority]}`}
-                                    style={{
-                                        top: Math.random() > 0.5 ? '25px' : '95px' // H veya L hattında rastgele göster
-                                    }}
+                                    style={{ top: msg.top }}
                                 >
                                     <Hexagon size={14} />
                                     <span>{msg.source}</span>

@@ -1,172 +1,319 @@
-/* --- Hero Section --- */
+/* Üst bölüm: aracın gördüğü yol */
 .hero {
-    height: 100vh;
-    background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)),
-        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
+    position: relative;
+    overflow: hidden;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    margin-top: 60px;
-    /* Navbar payı */
+    align-items: flex-end;
+    min-height: 760px;
 }
 
-.hero h1 {
-    font-size: 3.5rem;
-    margin-bottom: 1rem;
+.heroInner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-top: 385px;
+    padding-bottom: 44px;
 }
 
-.highlight {
-    color: var(--primary-color);
+.heroText {
+    flex: 0 1 450px;
+    text-shadow: 0 0 8px var(--bg), 0 0 24px var(--bg);
 }
 
-.hero p {
-    font-size: 1.25rem;
-    color: var(--text-muted);
-    margin-bottom: 2rem;
+.heroText h1 {
+    font-size: clamp(42px, 4.7vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
 }
 
-/* Butonlar */
-.btn {
-    padding: 12px 30px;
-    border-radius: 5px;
-    font-weight: bold;
-    display: inline-block;
+.heroText p {
+    margin: 18px 0 26px;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.heroText .buttons {
+    text-shadow: none;
+}
+
+.sensors {
+    flex: 0 1 380px;
+    min-width: 0;
+    padding: 6px 22px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.sensors label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 0;
     cursor: pointer;
 }
 
-.btnPrimary {
-    background-color: var(--primary-color);
-    color: white;
+.sensors input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    accent-color: var(--accent);
 }
 
-.btnPrimary:hover {
-    background-color: var(--primary-hover);
+.sensors span {
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--muted);
 }
 
-.btnSecondary {
-    border: 1px solid var(--text-muted);
-    color: white;
-    margin-left: 10px;
+.sensors strong {
+    display: block;
+    font-size: 18px;
+    color: var(--text);
 }
 
-.btnSecondary:hover {
-    background-color: var(--bg-card);
+/* Bölüm başlıkları */
+.sectionHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 40px;
+    margin-bottom: 36px;
 }
 
-/* --- Sections & Grid --- */
-.section {
-    padding: 80px 0;
+.sectionHead > div {
+    max-width: 640px;
 }
 
-.sectionTitle {
-    text-align: center;
-    margin-bottom: 50px;
+.sectionHead h2 {
+    font-size: clamp(34px, 3.4vw, 44px);
+    line-height: 1.06;
+    letter-spacing: var(--tracking);
 }
 
-.sectionTitle h2 {
-    font-size: 2.5rem;
+.sectionHead p {
+    margin-top: 12px;
+    font-size: 19px;
+    color: var(--muted);
 }
 
-.grid3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+.sectionHead > a {
+    font-weight: 700;
 }
 
-.card {
-    background-color: var(--bg-card);
-    padding: 30px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    transition: transform 0.3s, border-color 0.3s;
-    max-width: 400px;
+/* Kullanıcı rehberi */
+.guides {
+    padding: 84px 0;
+    background: var(--bg-soft);
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary-color);
+.guideLayout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px 48px;
 }
 
-.card .icon {
-    font-size: 2.5rem;
-    color: var(--primary-color);
-    margin-bottom: 20px;
+.guideLayout a {
+    color: var(--text);
+    text-decoration: none;
 }
 
-/* --- Split Layout (Görsel + Yazı) --- */
-.bgDarker {
-    background-color: #0d1117;
+.guideLayout img {
+    display: block;
+    height: auto;
+    border-radius: var(--radius);
 }
 
-/* Alternatif koyu ton */
+.guideLayout a:hover h3,
+.articles a:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
 
-.splitLayout {
+.featured {
+    flex: 1.35 1 min(440px, 100%);
+    min-width: 0;
+}
+
+.featured img {
+    width: 100%;
+    border: var(--edge);
+}
+
+.featured h3 {
+    margin: 24px 0 10px;
+    font-size: clamp(26px, 2.5vw, 32px);
+    font-weight: 650;
+    line-height: 1.14;
+}
+
+.featured p {
+    max-width: 34em;
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.guideList {
+    flex: 1 1 min(360px, 100%);
+    min-width: 0;
+    border-bottom: var(--edge);
+}
+
+.guideList a {
     display: flex;
     align-items: center;
-    gap: 50px;
-    flex-wrap: wrap;
+    gap: 22px;
+    padding: 20px 0;
+    border-top: var(--edge);
 }
 
-.splitImage {
-    width: 50%;
-}
-
-.splitImage img {
-    width: 100%;
+.guideList img {
+    flex: none;
+    width: 38%;
+    max-width: 172px;
     border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    border: 1px solid var(--border-color);
 }
 
-.splitContent {
-    flex: 1;
+.guideList h3 {
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 650;
+    line-height: 1.22;
 }
 
-.featureList li {
-    margin: 15px 0;
-    color: var(--text-muted);
+.guideList time {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--faint);
 }
 
-.featureList li ul {
-    flex-direction: column;
+/* Teknik makaleler */
+.technical {
+    padding: 84px 0 56px;
+    border-bottom: var(--edge);
+    background: var(--bg-soft);
 }
 
-.featureList i {
-    color: var(--primary-color);
-    margin-right: 10px;
+.engineLayout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    align-items: center;
+    gap: 40px 56px;
 }
 
-.splitImage img {
+.engineLayout h3 {
+    font-size: clamp(27px, 2.6vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.engineLayout h3 + p {
+    max-width: 30em;
+    margin: 16px 0 28px;
+    font-size: 19px;
+}
+
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 40px 32px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.articles a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.articles img {
+    display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--border-radius);
-    /* index.css'den gelen değişkeni kullanır */
-    object-fit: cover;
-    max-height: 400px;
+    border: var(--edge);
 }
 
-.splitLayout {
+.articles h3 {
+    margin: 20px 0 8px;
+    font-size: 25px;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+}
+
+.articles p {
+    color: var(--muted);
+}
+
+/* Sözlük */
+.glossary {
+    padding: 64px 0 76px;
+    border-top: var(--edge);
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+    column-gap: 32px;
+}
+
+.categories a {
     display: flex;
     align-items: center;
-    gap: 40px;
-    flex-wrap: wrap;
-    /* Mobilde alt alta gelmesini sağlar */
+    justify-content: space-between;
+    min-height: 58px;
+    border-top: var(--edge);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 650;
+    text-decoration: none;
 }
 
+.categories a:hover {
+    color: var(--link);
+}
 
-/* --- Responsive (Mobil) --- */
-@media (max-width: 768px) {
+.categories span {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
+}
 
-    /* Basitlik için mobilde menüyü gizledik */
-    .hero h1 {
-        font-size: 2.5rem;
+@media (max-width: 900px) {
+    .hero {
+        min-height: 0;
     }
 
-    .splitLayout {
-        flex-direction: column;
+    .heroInner {
+        padding-top: 240px;
+        padding-bottom: 32px;
     }
 
+    .guides {
+        padding: 56px 0;
+    }
+
+    .technical {
+        padding: 56px 0 40px;
+    }
+
+    .articles,
+    .glossary {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
 }

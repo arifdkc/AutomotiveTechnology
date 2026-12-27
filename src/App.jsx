@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Otto from './pages/otto/otto';
 import Wankel from './pages/wankel/wankel';
 import Piston_sim from './pages/piston_simulasyonu/piston_simulasyonu';
@@ -15,7 +15,7 @@ import CanBus from './pages/canBus/CanBus';
 import CanSimulator from './pages/CanSimulator/CanSimulator';
 import Simulasyonlar from './pages/simulasyonlar/simulasyonlar';
 import BlogPost from './pages/blogPost/BlogPost';
-import { routes, findPage } from './content';
+import { routes, findPage, getTheme } from './content';
 import { applyHead } from './content/head';
 
 // src/content/pages.js içindeki "component" adlarının karşılığı
@@ -25,17 +25,24 @@ const components = {
 };
 
 function App() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const page = findPage(pathname);
 
   useEffect(() => {
-    applyHead(findPage(pathname));
-  }, [pathname]);
+    applyHead(page);
+  }, [page]);
+
+  // Yeni sayfa baştan açılsın; geri tuşunda tarayıcı eski konumu korur
+  useEffect(() => {
+    if (navigationType !== 'POP' && !hash) window.scrollTo(0, 0);
+  }, [pathname, hash, navigationType]);
 
   return (
     <div className="app-container">
       <Navbar />
 
-      <main className="content">
+      <main className={`theme-${getTheme(page)}`}>
         <Routes>
           {routes.map((page) => {
             const Page = components[page.component];
@@ -46,7 +53,7 @@ function App() {
         </Routes>
       </main>
 
-      <Footer /> {/* Footer artık her sayfada otomatik görünecek */}
+      <Footer />
     </div>
   );
 }

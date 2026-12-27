@@ -4,11 +4,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { Marked } from 'marked'
 import { pages } from '../src/content/pages.js'
-import { CATEGORIES } from '../src/content/blogMeta.js'
+import { AUDIENCES, CATEGORIES } from '../src/content/blogMeta.js'
 
 const VIRTUAL_ID = 'virtual:markdown-posts'
 const RESOLVED_ID = '\0' + VIRTUAL_ID
-const REQUIRED_FIELDS = ['title', 'description', 'date', 'category', 'image']
+const REQUIRED_FIELDS = ['title', 'description', 'date', 'category', 'audience', 'image']
 const FIELDS = [...REQUIRED_FIELDS, 'draft']
 
 function parseFrontmatter(source, fail) {
@@ -35,20 +35,42 @@ function isValidDate(value) {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)
 }
 
-function createMarkdown(checkImage) {
+// marked düz metinde de kaçış uygular; React başlığı yeniden kaçıracağı için geri çevrilir
+const decodeEntities = (text) => text
+  .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"')
+  .replaceAll('&#39;', "'").replaceAll('&amp;', '&')
+
+const slugify = (text) => text.toLocaleLowerCase('tr')
+  .replaceAll('ı', 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+// "Kısa özet" bölümü yazının başında ayrı bir kutuda gösterilir
+const wrapSummary = (html) => html.replace(
+  /^\s*(<h2 id="kisa-ozet">[\s\S]*?)(?=<h2|$)/,
+  '<section class="summary">$1</section>',
+)
+
+function createMarkdown(checkImage, toc) {
+  const usedIds = new Map()
   return new Marked({
     renderer: {
       // Sayfanın h1'i yazının başlığıdır
       heading({ tokens, depth }) {
         const level = Math.max(depth, 2)
-        return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`
+        const title = this.parser.parseInline(tokens, this.parser.textRenderer)
+        const slug = slugify(title)
+        const repeat = usedIds.get(slug) ?? 0
+        usedIds.set(slug, repeat + 1)
+        const id = repeat ? `${slug}-${repeat + 1}` : slug
+        if (level === 2) toc.push({ id, title: decodeEntities(title) })
+        return `<h${level} id="${id}">${this.parser.parseInline(tokens)}</h${level}>\n`
       },
     },
     walkTokens(token) {
       if (token.type === 'image') checkImage(token.href)
     },
     hooks: {
-      postprocess: (html) => html
+      postprocess: (html) => wrapSummary(html)
         .replace(/<table(?=[\s>])[^>]*>/g, '<div class="table-scroll">$&')
         .replaceAll('</table>', '</table></div>')
         .replaceAll('<img src=', '<img loading="lazy" src='),
@@ -91,6 +113,9 @@ function readPosts(contentDir, publicDir) {
     if (!Object.hasOwn(CATEGORIES, data.category)) {
       fail(`geçersiz kategori "${data.category}" (geçerli: ${Object.keys(CATEGORIES).join(', ')})`)
     }
+    if (!Object.hasOwn(AUDIENCES, data.audience)) {
+      fail(`geçersiz audience "${data.audience}" (geçerli: ${Object.keys(AUDIENCES).join(', ')})`)
+    }
     if (!['true', 'false', undefined].includes(data.draft)) {
       fail(`draft "true" veya "false" olmalı, "${data.draft}" yazılmış`)
     }
@@ -106,11 +131,12 @@ function readPosts(contentDir, publicDir) {
       }
     }
     checkImage(data.image)
-    const html = createMarkdown(checkImage).parse(body)
+    const toc = []
+    const html = createMarkdown(checkImage, toc).parse(body)
 
     if (data.draft === 'true') continue
-    const { title, description, date, category, image } = data
-    posts.push({ slug, title, description, date, category, image, html })
+    const { title, description, date, category, audience, image } = data
+    posts.push({ slug, title, description, date, category, audience, image, html, toc })
   }
   return posts
 }

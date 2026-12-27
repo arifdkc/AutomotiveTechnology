@@ -3,7 +3,8 @@ title: "Yazılım Tanımlı Araç ve OTA Güncelleme Nedir?"
 description: "Yazılım tanımlı araç ve OTA güncelleme nedir, bildirim gelince ne yapmalı, UN R155 ve R156 ne ister? Alan ve bölge mimarisiyle birlikte anlattık."
 date: 2026-12-26
 category: nedir
-image: /ota-kapak.webp
+audience: rehber
+image: /kapak-ota.webp
 ---
 
 ## Kısa özet

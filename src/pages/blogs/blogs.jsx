@@ -1,104 +1,63 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './blogs.module.css';
 import { blogPosts } from '../../content';
 import { CATEGORIES, formatDate } from '../../content/blogMeta';
+import { normalize } from '../../content/glossary';
 
-const Blogs = () => {
-    const [activeFilter, setActiveFilter] = useState('all');
+// /blogs bütün yazıları, /rehber ve /teknik yalnızca kendi yazılarını listeler
+const Blogs = ({ page }) => {
+    const [category, setCategory] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
 
-    const filteredPosts = blogPosts.filter(post => {
-        const matchesFilter = activeFilter === 'all' || post.category === activeFilter;
-        const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
-        return matchesFilter && matchesSearch;
-    });
+    const posts = page.audience ? blogPosts.filter((post) => post.audience === page.audience) : blogPosts;
+    const categories = Object.keys(CATEGORIES).filter((id) => posts.some((post) => post.category === id));
+    const query = normalize(searchTerm.trim());
+    const results = posts.filter((post) =>
+        (category === 'all' || post.category === category) && normalize(`${post.title} ${post.excerpt}`).includes(query));
 
     return (
-        <div className={styles.blogsPage}>
-            {/* Hero Section */}
-            <section className={styles.hero}>
+        <>
+            <section className={styles.head}>
                 <div className="container">
-                    <h1>Otomotiv Teknolojileri Blog</h1>
-                    <p>Elektrikli araçlar, otonom sürüş, bağlantılı araç teknolojileri ve daha fazlası hakkında güncel bilgiler ve analizler.</p>
+                    <h1>{page.title}</h1>
+                    <p>{page.description}</p>
                 </div>
             </section>
 
-            {/* Main Content */}
-            <main className="container">
-                {/* Filters */}
-                <div className={styles.filters} >
-                    <div className={styles.filterCategories}>
-                        <button
-                            className={`${styles.filterBtn} ${activeFilter === 'all' ? styles.active : ''}`}
-                            onClick={() => setActiveFilter('all')}
-                        >
-                            Tümü
-                        </button>
-                        <button
-                            className={`${styles.filterBtn} ${activeFilter === 'nedir' ? styles.active : ''}`}
-                            onClick={() => setActiveFilter('nedir')}
-                        >
-                            Nedir
-                        </button>
-                        <button
-                            className={`${styles.filterBtn} ${activeFilter === 'karşılaştırma' ? styles.active : ''}`}
-                            onClick={() => setActiveFilter('karşılaştırma')}
-                        >
-                            Karşılaştırma
-                        </button>
-                        <button
-                            className={`${styles.filterBtn} ${activeFilter === 'haber' ? styles.active : ''}`}
-                            onClick={() => setActiveFilter('haber')}
-                        >
-                            Haberler
-                        </button>
-                        <button
-                            className={`${styles.filterBtn} ${activeFilter === 'rehber' ? styles.active : ''}`}
-                            onClick={() => setActiveFilter('rehber')}
-                        >
-                            Rehber
-                        </button>
+            <div className={`container ${styles.body}`}>
+                <div className={styles.filters}>
+                    <div className={styles.categories} role="group" aria-label="Yazı türü">
+                        {['all', ...categories].map((id) => (
+                            <button key={id} type="button" aria-pressed={category === id} onClick={() => setCategory(id)}>
+                                {CATEGORIES[id] ?? 'Tümü'}
+                            </button>
+                        ))}
                     </div>
-
-                    <div className={styles.searchBox}>
-                        <i className={`fas fa-search ${styles.searchIcon}`}></i>
-                        <input
-                            type="text"
-                            placeholder="Blog ara..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                        />
-                    </div>
+                    <input
+                        type="search"
+                        aria-label="Yazılarda ara"
+                        placeholder="Yazılarda ara"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
                 </div>
 
-                {/* Blog Grid */}
-                <div className={styles.blogGrid}>
-                    {filteredPosts.length > 0 ? (
-                        filteredPosts.map((post, index) => (
-                            <article key={post.link} className={styles.blogCard}>
-                                <img loading={index < 3 ? 'eager' : 'lazy'} src={post.image} alt={post.title} className={styles.cardImg} />
-                                <div className={styles.cardContent}>
-                                    <span className={styles.cardCategory}>{CATEGORIES[post.category]}</span>
-                                    <h3 className={styles.cardTitle}>{post.title}</h3>
-                                    <p className={styles.cardExcerpt}>{post.excerpt}</p>
-                                    <div className={styles.cardMeta}>
-                                        <span className={styles.cardDate}><i className="far fa-calendar-alt"></i> {formatDate(post.date)}</span>
-                                        <a href={post.link} className={styles.readMore}>Devamını Oku <i className="fas fa-arrow-right"></i></a>
-                                    </div>
-                                </div>
-                            </article>
-                        ))
-                    ) : (
-                        <p style={{ textAlign: 'center', gridColumn: '1/-1', color: 'var(--text-muted)' }}>
-                            Aradığınız kriterlere uygun yazı bulunamadı.
-                        </p>
-                    )}
+                <div className={styles.grid}>
+                    {results.map(({ link, image, title, excerpt, category: type, date }, index) => (
+                        <article key={link}>
+                            <Link to={link}>
+                                <img src={image} alt="" width="1600" height="1040" loading={index < 3 ? 'eager' : 'lazy'} />
+                                <h2>{title}</h2>
+                            </Link>
+                            <p>{excerpt}</p>
+                            <p className={styles.meta}>{CATEGORIES[type]}, <time dateTime={date}>{formatDate(date)}</time></p>
+                        </article>
+                    ))}
                 </div>
-
-
-            </main>
-        </div>
+                {results.length === 0 && <p>Aradığınız kriterlere uygun yazı bulunamadı.</p>}
+            </div>
+        </>
     );
 };
 

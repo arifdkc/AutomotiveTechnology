@@ -3,7 +3,8 @@ title: "BMS Nedir? Elektrikli Araçta Batarya Yönetim Sistemi"
 description: "BMS'in ne yaptığını, ekrandaki şarj yüzdesinin nasıl hesaplandığını, hücre dengelemeyi ve SoC, SoH, SoP kavramlarını sade dille anlattık."
 date: 2026-12-26
 category: nedir
-image: /bms-kapak.webp
+audience: rehber
+image: /kapak-bms.webp
 ---
 
 ## Kısa özet

@@ -6,6 +6,12 @@ export const CATEGORIES = {
     'rehber': 'Rehber',
 };
 
+// Yazının kime yazıldığı görünümünü ve listelendiği sayfayı belirler
+export const AUDIENCES = {
+    rehber: { name: 'Kullanıcı rehberi', path: '/rehber', theme: 'dark' },
+    teknik: { name: 'Teknik makaleler', path: '/teknik', theme: 'light' },
+};
+
 const MONTHS = [
     'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
     'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık',

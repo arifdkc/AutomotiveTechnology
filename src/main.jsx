@@ -1,10 +1,10 @@
 // main.jsx
+import './index.css' // bileşen stilleri bunu ezebilsin diye App'ten önce
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { normalizePath } from './content'
-import './index.css' // SADECE BU KALMALI (Sıfırlama ve değişkenler için)
 
 const container = document.getElementById('root')
 const { route } = container.dataset // ön-render edilen sayfanın adresi (geliştirmede ve 404.html'de yok)

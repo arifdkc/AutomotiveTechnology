@@ -3,7 +3,8 @@ title: Yazı başlığı
 description: Kartta ve arama sonuçlarında görünecek bir iki cümlelik özet.
 date: 2026-01-01
 category: nedir
-image: /logo.png
+audience: rehber
+image: /kapak-bms.webp
 draft: true
 ---
 

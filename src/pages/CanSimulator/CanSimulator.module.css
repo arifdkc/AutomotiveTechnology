@@ -1,9 +1,7 @@
 .container {
-    min-height: 100vh;
-    padding: 30px;
-    background-color: #0b0e14;
-    color: #e2e8f0;
-    font-family: "Inter", sans-serif;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 48px 72px;
 }
 
 /* Header */
@@ -23,7 +21,7 @@
 }
 
 .logoIcon {
-    color: #00f2fe;
+    color: #ffb21a;
     width: 40px;
     height: 40px;
     animation: pulseGlow 5s infinite;
@@ -31,20 +29,21 @@
 
 @keyframes pulseGlow {
     0% {
-        filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.5));
+        filter: drop-shadow(0 0 5px rgba(255, 178, 26, 0.5));
     }
 
     50% {
-        filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.8));
+        filter: drop-shadow(0 0 15px rgba(255, 178, 26, 0.8));
     }
 
     100% {
-        filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.5));
+        filter: drop-shadow(0 0 5px rgba(255, 178, 26, 0.5));
     }
 }
 
 .header h1 {
-    font-size: 1.8rem;
+    font-size: clamp(30px, 3.2vw, 44px);
+    line-height: 1.1;
     margin: 0;
     font-weight: 700;
     color: #ffffff;
@@ -52,7 +51,7 @@
 
 .header p {
     margin: 0;
-    color: #94a3b8;
+    color: #a3aeaa;
     font-size: 0.9rem;
 }
 
@@ -104,7 +103,7 @@
 /* Dashboard Grid Structure */
 .dashboardGrid {
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 300px minmax(0, 1fr);
     grid-template-rows: auto auto;
     gap: 25px;
 }
@@ -114,7 +113,7 @@
     align-items: center;
     gap: 10px;
     font-size: 1.1rem;
-    color: #cbd5e1;
+    color: #c5cecb;
     margin: 0 0 20px 0;
     padding-bottom: 15px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -124,7 +123,7 @@
 .controlsPanel,
 .busPanel,
 .terminalPanel {
-    background: #151a23;
+    background: #1b2022;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 25px;
@@ -150,18 +149,18 @@
 
 .controlHeader label {
     font-weight: 500;
-    color: #94a3b8;
+    color: #a3aeaa;
     font-size: 0.9rem;
 }
 
 .valueDisplay {
-    background: #0b0e14;
+    background: #0b0d0e;
     padding: 4px 10px;
     border-radius: 6px;
-    font-family: 'Fira Code', monospace;
-    color: #00f2fe;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: #ffb21a;
     font-size: 0.9rem;
-    border: 1px solid rgba(0, 242, 254, 0.2);
+    border: 1px solid rgba(255, 178, 26, 0.2);
 }
 
 .slider {
@@ -169,7 +168,7 @@
     width: 100%;
     height: 6px;
     border-radius: 3px;
-    background: #2a3143;
+    background: #333b3d;
     outline: none;
     margin-bottom: 15px;
 }
@@ -189,7 +188,7 @@
 }
 
 .sliderBlue::-webkit-slider-thumb {
-    background: #00f2fe;
+    background: #ffb21a;
 }
 
 .sliderGreen::-webkit-slider-thumb {
@@ -202,7 +201,7 @@
 
 .gaugeBar {
     height: 4px;
-    background: #2a3143;
+    background: #333b3d;
     border-radius: 2px;
     overflow: hidden;
 }
@@ -214,7 +213,7 @@
 
 .steeringWheel {
     height: 4px;
-    background: #2a3143;
+    background: #333b3d;
     position: relative;
     border-radius: 2px;
     margin-top: 10px;
@@ -226,7 +225,7 @@
     left: 50%;
     width: 4px;
     height: 16px;
-    background: #00f2fe;
+    background: #ffb21a;
     transform-origin: bottom center;
     transition: transform 0.1s ease;
 }
@@ -269,14 +268,14 @@
 }
 
 .btnCyan {
-    background: rgba(0, 242, 254, 0.1);
-    color: #00f2fe;
-    border: 1px solid rgba(0, 242, 254, 0.3);
+    background: rgba(255, 178, 26, 0.1);
+    color: #ffb21a;
+    border: 1px solid rgba(255, 178, 26, 0.3);
 }
 
 .inactiveBtn {
     background: rgba(255, 255, 255, 0.05);
-    color: #94a3b8;
+    color: #a3aeaa;
     border-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -330,7 +329,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    background: #0b0e14;
+    background: #0b0d0e;
     padding: 8px 15px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -338,12 +337,12 @@
 
 .statBox span {
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: #a3aeaa;
 }
 
 .statBox strong {
     font-size: 1.1rem;
-    font-family: 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
 }
 
 .busLineContainer {
@@ -358,10 +357,10 @@
 }
 
 .ecuNode {
-    background: #1e2532;
+    background: #101314;
     padding: 10px 20px;
     border-radius: 8px;
-    border: 1px solid #374151;
+    border: 1px solid #46504f;
     font-size: 0.9rem;
     font-weight: 500;
     position: relative;
@@ -374,13 +373,13 @@
     left: 50%;
     width: 2px;
     height: 20px;
-    background: #4facfe;
+    background: #8d9995;
 }
 
 .wireGroup {
     position: relative;
     height: 140px;
-    background: #0b0e14;
+    background: #0b0d0e;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     overflow: hidden;
@@ -395,7 +394,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.5), transparent);
+    background: linear-gradient(90deg, transparent, rgba(141, 153, 149, 0.5), transparent);
 }
 
 .wire:nth-child(1) {
@@ -416,8 +415,8 @@
     left: 10px;
     top: -20px;
     font-size: 0.8rem;
-    color: #94a3b8;
-    font-family: 'Fira Code', monospace;
+    color: #a3aeaa;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
 }
 
 .canPacket {
@@ -429,7 +428,7 @@
     border-radius: 6px;
     font-size: 0.75rem;
     font-weight: bold;
-    color: #111;
+    color: #0b0d0e;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
     animation: slideRight 8s linear forwards;
     white-space: nowrap;
@@ -489,7 +488,7 @@
 .clearBtn {
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #cbd5e1;
+    color: #c5cecb;
     padding: 6px 16px;
     border-radius: 6px;
     cursor: pointer;
@@ -501,12 +500,12 @@
 }
 
 .terminalWindow {
-    background: #000000;
+    background: #0b0d0e;
     border-radius: 8px;
-    border: 1px solid #333;
+    border: 1px solid #333b3d;
     height: 300px;
     overflow-y: auto;
-    font-family: 'Fira Code', monospace;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 0.85rem;
     padding: 10px;
 }
@@ -516,27 +515,29 @@
 }
 
 .terminalWindow::-webkit-scrollbar-track {
-    background: #111;
+    background: #101314;
 }
 
 .terminalWindow::-webkit-scrollbar-thumb {
-    background: #444;
+    background: #46504f;
     border-radius: 4px;
 }
 
 .terminalLabels {
     display: grid;
-    grid-template-columns: 100px 120px 2fr 1.5fr;
-    color: #666;
+    grid-template-columns: 115px 110px 2fr 1.5fr;
+    column-gap: 12px;
+    color: #a3aeaa;
     padding-bottom: 10px;
-    border-bottom: 1px dashed #333;
+    border-bottom: 1px dashed #333b3d;
     margin-bottom: 10px;
     font-weight: bold;
 }
 
 .logRow {
     display: grid;
-    grid-template-columns: 100px 120px 2fr 1.5fr;
+    grid-template-columns: 115px 110px 2fr 1.5fr;
+    column-gap: 12px;
     padding: 6px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.02);
     align-items: center;
@@ -547,15 +548,15 @@
 }
 
 .logTime {
-    color: #888;
+    color: #a3aeaa;
 }
 
 .logId {
-    color: #00f2fe;
+    color: #ffb21a;
 }
 
 .logData {
-    color: #e2e8f0;
+    color: #eef1ec;
     letter-spacing: 1px;
 }
 
@@ -577,7 +578,7 @@
 }
 
 .emptyTerminal {
-    color: #555;
+    color: #a3aeaa;
     text-align: center;
     margin-top: 50px;
     font-style: italic;
@@ -586,7 +587,7 @@
 /* Gelişmiş Responsive Tasarım */
 @media (max-width: 1024px) {
     .dashboardGrid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
     }
 
@@ -611,6 +612,19 @@
 }
 
 @media (max-width: 768px) {
+    .container {
+        padding: 28px 20px 48px;
+    }
+
+    .busHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ecuNode {
+        padding: 10px 12px;
+    }
+
     .header {
         flex-direction: column;
         align-items: flex-start;
@@ -623,7 +637,7 @@
 
     .terminalLabels,
     .logRow {
-        grid-template-columns: 100px 100px 1.5fr;
+        grid-template-columns: 100px 90px 1.5fr;
         /* 3 kolon - Raw data altta veya gizli */
     }
 

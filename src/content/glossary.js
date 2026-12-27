@@ -75,10 +75,10 @@ const CAN_YAZISI = { to: '/blogs/can-bus', label: 'CAN Bus yazısı' };
 const OTTO_YAZISI = { to: '/blogs/otto', label: 'Otto motor yazısı' };
 const PISTON_SIM = { to: '/simulasyonlar/piston-simulasyonu', label: 'Piston simülasyonu' };
 
-// Sayfadaki sıra bu listenin sırasıdır. icon: Font Awesome sınıfı
+// Sayfadaki sıra bu listenin sırasıdır.
 export const CATEGORIES = [
     {
-        id: 'motor', name: 'Motor', icon: 'fa-gears',
+        id: 'motor', name: 'Motor',
         summary: 'İçten yanmalı motorun parçaları ve temel kavramları',
         terms: [
             { id: 'krank-mili', tr: 'Krank Mili', en: 'Crankshaft', desc: 'Pistonların aşağı yukarı hareketini dönme hareketine çeviren ana motor mili.', detail: 'Hareketi biyel kollarından alır ve ucundaki volana iletir. Dört zamanlı motorda bir çevrim, krank milinin iki tam turunda (720°) tamamlanır.', source: 'mebDizel', related: ['piston', 'biyel', 'volan'], link: PISTON_SIM },
@@ -107,7 +107,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'yakit-emisyon', name: 'Yakıt, Ateşleme ve Emisyon', icon: 'fa-gas-pump',
+        id: 'yakit-emisyon', name: 'Yakıt, Ateşleme ve Emisyon',
         summary: 'Yakıtın püskürtülmesi, ateşlenmesi ve egzoz gazının temizlenmesi',
         terms: [
             { id: 'enjektor', tr: 'Enjektör', en: 'Injector', desc: 'Yakıtı ince zerrecikler hâlinde püskürten parça.', detail: 'Elektronik sistemlerde ne zaman ve ne kadar süre açık kalacağını motor kontrol ünitesi belirler. Yakıt, sistemin tipine göre emme manifolduna veya doğrudan yanma odasına püskürtülür.', source: 'mebYeniDizel', related: ['common-rail', 'direkt-enjeksiyon', 'ecu'] },
@@ -132,7 +132,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'aktarma', name: 'Aktarma Organları', icon: 'fa-gear',
+        id: 'aktarma', name: 'Aktarma Organları',
         summary: 'Motorun gücünü tekerleklere taşıyan parçalar',
         terms: [
             { id: 'kavrama', tr: 'Kavrama (Debriyaj)', en: 'Clutch', desc: 'Motor ile vites kutusu arasındaki bağlantıyı kuran ve kesen düzenek.', detail: 'Baskı plakası, balatalı kavrama diskini volana bastırır ve hareket iletilir. Pedala basılınca disk serbest kalır, bağlantı kesilir.', source: 'mebKavrama', related: ['volan', 'cift-kutleli-volan', 'manuel-sanziman'] },
@@ -156,7 +156,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'yuruyen', name: 'Süspansiyon ve Direksiyon', icon: 'fa-car-side',
+        id: 'yuruyen', name: 'Süspansiyon ve Direksiyon',
         summary: 'Konforu, yol tutuşu ve yönlendirmeyi belirleyen parçalar',
         terms: [
             { id: 'suspansiyon', tr: 'Süspansiyon', en: 'Suspension', desc: 'Tekerlekleri gövdeye bağlayan ve yoldan gelen darbeleri yumuşatan sistem.', detail: 'Yaylar darbeyi karşılar, amortisörler salınımı söndürür, salıncak ve kollar tekerleğin hareketini yönlendirir.', source: 'mebSuspansiyon', related: ['amortisor', 'helezon-yay', 'macpherson'] },
@@ -180,7 +180,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'fren-guvenlik', name: 'Fren ve Güvenlik', icon: 'fa-shield-halved',
+        id: 'fren-guvenlik', name: 'Fren ve Güvenlik',
         summary: 'Aracı durduran, dengede tutan ve kazada koruyan sistemler',
         terms: [
             { id: 'disk-fren', tr: 'Disk Fren', en: 'Disc Brake', desc: 'Tekerlekle dönen diski iki balatanın sıkıştırdığı fren tipi.', detail: 'Balataları ve pistonu taşıyan parçaya kaliper denir. Hidrolik basınç pistonu iter, piston da balatayı diske bastırır.', source: 'mebFren', related: ['kaliper', 'balata', 'kampana'] },
@@ -201,7 +201,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'elektrikli', name: 'Elektrikli ve Hibrit', icon: 'fa-bolt',
+        id: 'elektrikli', name: 'Elektrikli ve Hibrit',
         summary: 'Batarya, elektrik motoru, şarj ve hibrit sistemler',
         terms: [
             { id: 'bev', tr: 'Bataryalı Elektrikli Araç', en: 'Battery Electric Vehicle', abbr: 'BEV', desc: 'Yalnızca bataryadaki elektrikle çalışan araç.', detail: 'İçten yanmalı motoru yoktur. Çekiş bataryası, güç elektroniği üzerinden elektrik motorunu besler.', source: 'afdcBev', related: ['cekis-bataryasi', 'elektrik-motoru', 'phev'] },
@@ -231,7 +231,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'elektronik-yazilim', name: 'Elektronik ve Yazılım', icon: 'fa-microchip',
+        id: 'elektronik-yazilim', name: 'Elektronik ve Yazılım',
         summary: 'Kontrol üniteleri, araç içi ağlar, yazılım ve standartlar',
         terms: [
             { id: 'ecu', tr: 'Elektronik Kontrol Ünitesi', en: 'Electronic Control Unit', abbr: 'ECU', desc: 'Araçtaki bir işlevi yöneten küçük bilgisayar.', detail: 'En az bir işlemci ve çevre birimlerinden oluşan gömülü sistemdir. Araç ağlarına, sensörlere ve eyleyicilere bağlanır.', source: 'autosarSozluk', related: ['can-bus', 'autosar', 'bolgesel-mimari'], link: CAN_YAZISI },
@@ -256,7 +256,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'adas', name: 'Sürücü Destek ve Otonom', icon: 'fa-eye',
+        id: 'adas', name: 'Sürücü Destek ve Otonom',
         summary: 'Sensörler, uyarı sistemleri ve otomasyon seviyeleri',
         terms: [
             { id: 'adas', tr: 'Gelişmiş Sürücü Destek Sistemleri', en: 'Advanced Driver Assistance Systems', abbr: 'ADAS', desc: 'Sürücüyü uyaran veya kısa süreliğine araca müdahale eden sistemlerin ortak adı.', detail: 'Bir bölümü yalnızca uyarır, bir bölümü fren ya da direksiyona müdahale eder. Sorumluluk sürücüdedir.', source: 'nhtsaAdas', related: ['aeb', 'acc', 'lka', 'otomasyon-seviyeleri'], link: ADAS_YAZISI },
@@ -277,7 +277,7 @@ export const CATEGORIES = [
         ],
     },
     {
-        id: 'govde', name: 'Gövde ve Aerodinamik', icon: 'fa-wind',
+        id: 'govde', name: 'Gövde ve Aerodinamik',
         summary: 'Aracın taşıyıcı yapısı, gövde tipleri ve havayla ilişkisi',
         terms: [
             { id: 'sasi', tr: 'Şasi', en: 'Chassis', desc: 'Gövdeyi ve mekanik parçaları taşıyan ana yapı.', detail: 'Ayrı şasili araçta gövde bu çerçevenin üzerine oturur. Birleşik yapıda ise gövde ile şasi tek parça olarak üretilir. Ayrı şasi daha çok kamyon ve kamyonetlerde kullanılır.', source: 'mebGovde', related: ['kendini-tasiyan-govde', 'karoseri'] },

@@ -3,7 +3,8 @@ title: "ADAS Nedir? Sürüş Destek Sistemleri ve AB Takvimi"
 description: "ADAS'ın ne olduğunu, 0'dan 5'e otomasyon seviyelerini, sürücünün sorumluluğunu ve AB'de zorunlu olan sistemlerin takvimini anlattık."
 date: 2026-12-26
 category: nedir
-image: /adas-kapak.webp
+audience: rehber
+image: /kapak-adas.webp
 ---
 
 ## Kısa özet

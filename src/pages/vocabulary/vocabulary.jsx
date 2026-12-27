@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import style from './vocabulary.module.css';
 import { ALPHABET, CATEGORIES, SOURCES, TERMS, firstLetter, searchTerms } from '../../content/glossary';
 
@@ -23,14 +23,14 @@ const TermCard = ({ term, showCategory, onOpenRelated }) => {
         <p>{term.detail}</p>
 
         {term.link && (
-          <p><a href={term.link.to} className={style.textLink}>{term.link.label}</a></p>
+          <p><a href={term.link.to}>{term.link.label}</a></p>
         )}
 
         {term.related?.length > 0 && (
           <div className={style.related}>
             <span>İlgili terimler:</span>
             {term.related.map((id) => (
-              <Link key={id} to={`#${id}`} onClick={onOpenRelated} className={style.relatedLink}>
+              <Link key={id} to={`#${id}`} onClick={onOpenRelated}>
                 {termById.get(id).tr}
               </Link>
             ))}
@@ -38,7 +38,7 @@ const TermCard = ({ term, showCategory, onOpenRelated }) => {
         )}
 
         <p className={style.source}>
-          Kaynak: <a href={source.url} target="_blank" rel="noopener noreferrer" className={style.textLink}>{source.title}</a>
+          Kaynak: <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
         </p>
       </details>
     </article>
@@ -50,8 +50,20 @@ const Vocabulary = () => {
   const [category, setCategory] = useState('all');
   const [letter, setLetter] = useState(null);
   const { hash, key } = useLocation();
+  const [searchParams] = useSearchParams();
+  const requested = searchParams.get('ara');
 
-  // /vocabulary#abs adresi ilgili terimi açar ve ekrana getirir
+  // /vocabulary?ara=abs (footer araması) sonuçlarla açılır. HTML sorgusuz üretildiği için
+  // arama ilk çizimde değil, sayfa yüklendikten sonra uygulanır.
+  useEffect(() => {
+    if (!requested) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setQuery(requested);
+    setCategory('all');
+    setLetter(null);
+  }, [requested, key]);
+
+  // /vocabulary#abs adresi ilgili terimi, #kategori-motor ilgili kategoriyi ekrana getirir
   useEffect(() => {
     const card = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
     if (!card) return;
@@ -84,24 +96,25 @@ const Vocabulary = () => {
   return (
     <div className={style.vocabularyPage}>
       <section className={style.hero}>
-        <h1>Teknoloji Sözlüğü</h1>
-        <p>{CATEGORIES.length} kategoride {TERMS.length} otomotiv terimi: kısa açıklama, teknik detay ve kaynağıyla.</p>
+        <div className="container">
+          <h1>Teknoloji Sözlüğü</h1>
+          <p>{CATEGORIES.length} kategoride {TERMS.length} otomotiv terimi: kısa açıklama, teknik detay ve kaynağıyla.</p>
 
-        <div className={style.searchBox}>
-          <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input
-            type="search"
-            aria-label="Sözlükte ara"
-            placeholder="Terim ara: krank, ABS, torque..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <div className={style.searchBox}>
+            <input
+              type="search"
+              aria-label="Sözlükte ara"
+              placeholder="Terim ara: krank, ABS, torque..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
         </div>
       </section>
 
       <div className="container">
         <div className={style.categories} role="group" aria-label="Kategoriler">
-          {[{ id: 'all', name: 'Tümü', icon: 'fa-layer-group', terms: TERMS }, ...CATEGORIES].map(({ id, name, icon, terms }) => (
+          {[{ id: 'all', name: 'Tümü', terms: TERMS }, ...CATEGORIES].map(({ id, name, terms }) => (
             <button
               key={id}
               type="button"
@@ -109,7 +122,6 @@ const Vocabulary = () => {
               aria-pressed={category === id}
               onClick={() => setCategory(id)}
             >
-              <i className={`fa-solid ${icon}`} aria-hidden="true"></i>
               {name}
               <span className={style.count}>{terms.length}</span>
             </button>
@@ -143,9 +155,9 @@ const Vocabulary = () => {
 
         {isFlat ? renderCards(results) : CATEGORIES
           .filter(({ id }) => category === 'all' || category === id)
-          .map(({ id, name, icon, summary }) => (
+          .map(({ id, name, summary }) => (
             <section key={id} className={style.group} aria-labelledby={`kategori-${id}`}>
-              <h2 id={`kategori-${id}`}><i className={`fa-solid ${icon}`} aria-hidden="true"></i> {name}</h2>
+              <h2 id={`kategori-${id}`}>{name}</h2>
               <p className={style.groupSummary}>{summary}</p>
               {renderCards(results.filter((term) => term.category === id))}
             </section>

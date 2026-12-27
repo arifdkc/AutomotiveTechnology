@@ -1,17 +1,52 @@
-/* --- Genel Ayarlar ve Değişkenler --- */
-:root {
-    --primary-color: #2563eb;
-    /* Otomotiv Mavisi */
-    --primary-hover: #1d4ed8;
-    --bg-dark: #111827;
-    /* Ana Koyu Arkaplan */
-    --bg-card: #1f2937;
-    /* Kart Arkaplanı */
-    --text-main: #f3f4f6;
-    /* Beyaz Yazı */
-    --text-muted: #9ca3af;
-    /* Gri Yazı */
-    --border-color: #374151;
+/* Sitenin iki görünümü var:
+   .theme-dark   Gece Sürüşü: kullanıcı rehberi (menü, footer ve ana sayfanın üst bölümü de koyu)
+   .theme-light  Teknik Kesit: teknik makaleler, simülasyon listesi ve sözlük
+   Bileşenler renkleri yalnızca aşağıdaki değişkenlerden alır. */
+.theme-dark {
+    --font: 'Saira', system-ui, sans-serif;
+    --bg: #0b0d0e;
+    --bg-soft: #101314;
+    --panel: #1b2022;
+    --text: #eef1ec;
+    --muted: #c5cecb;
+    --faint: #a3aeaa;
+    --line: #333b3d;
+    --edge: 1px solid #333b3d;
+    --accent: #ffb21a;
+    --link: #ffb21a;
+    --strong-bg: #ffb21a;
+    --strong-text: #0b0d0e;
+    --outline: #8d9995;
+    --radius: 14px;
+    --radius-btn: 25px;
+    --tracking: -0.01em;
+}
+
+.theme-light {
+    --font: 'Archivo', system-ui, sans-serif;
+    --bg: #fff;
+    --bg-soft: #e7ecec;
+    --panel: #fff;
+    --text: #14202b;
+    --muted: #3a4850;
+    --faint: #4a5860;
+    --line: #c3cdcf;
+    --edge: 1.5px solid #14202b;
+    --accent: #e2401b;
+    --link: #b52f10;
+    --strong-bg: #14202b;
+    --strong-text: #fff;
+    --outline: #14202b;
+    --radius: 0px;
+    --radius-btn: 0px;
+    --tracking: -0.025em;
+}
+
+.theme-dark,
+.theme-light {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
 }
 
 * {
@@ -20,22 +55,81 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-card);
-    color: var(--text-main);
-    line-height: 1.6;
-
+html {
+    -webkit-text-size-adjust: 100%;
 }
 
+body {
+    background: #0b0d0e;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    width: 90%;
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 3px;
 }
 
 ul {
     list-style: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
+}
+
+.container {
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 26px;
+    border: 1.5px solid var(--outline);
+    border-radius: var(--radius-btn);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn:hover {
+    border-color: var(--text);
+}
+
+.btn-primary {
+    border-color: var(--strong-bg);
+    background: var(--strong-bg);
+    color: var(--strong-text);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 0 20px;
+    }
 }
