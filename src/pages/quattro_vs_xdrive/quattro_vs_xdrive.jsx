@@ -14,8 +14,8 @@ const QuattroVsXDrive = ({ page }) => (
 
       <h3>BMW xDrive: "Sürüş Keyfini Korumak"</h3>
       <p>BMW'nin önceliği dinamizmdir. xDrive, normal şartlarda gücün %60'ını arka tekerleklere
-        ileterek markanın ikonik "arkadan itiş" (Rear Wheel Drive) hissini korur. Ön tekerlekler
-        sadece ihtiyaç duyulduğunda devreye girer. Bu, sürücüye kontrol edilebilir bir sportiflik
+        ileterek markanın ikonik "arkadan itiş" (Rear Wheel Drive) hissini korur. Ön tekerleklere
+        giden pay, ihtiyaca göre artar veya azalır. Bu, sürücüye kontrol edilebilir bir sportiflik
         sunar.</p>
       <Points items={['Dinamik Performans', 'Sürüş Keyfi', 'Adaptif Dağılım']} />
       <Figure src="/BMW-M3-Competition-xDrive-5.webp" alt="Gri BMW M3">BMW M3 Competition xDrive</Figure>
@@ -80,7 +80,7 @@ const QuattroVsXDrive = ({ page }) => (
         belirli bir durumda mümkün olan en iyi şekilde tepki vermesini sağlar.</p>
 
       <h3>Değişken Tork Dağılımı</h3>
-      <p>Normal şartlar altında xDrive, gücü ön ve arka akslar arasında 45-55 ön-arka oranıyla dağıtır.
+      <p>Normal şartlar altında xDrive, gücü ön ve arka akslar arasında 40-60 ön-arka oranıyla dağıtır.
         Bu oran, gerçek zamanlı sürüşte yol yüzey koşullarının değişmesine bağlı olarak 50-50'den
         0-100'e kadar değişken hızlarda sürekli değişir.</p>
       <Figure src="/xdrive_system1.jpg" alt="xDrive aktarma organlarının üstten görünümü">BMW xDrive Elektronik Kontrollü Sistem</Figure>
@@ -103,7 +103,7 @@ const QuattroVsXDrive = ({ page }) => (
         rows={[
           ['Avantaj', 'Gecikmesiz tepki, aşırı ısınma sorunu yok', 'Proaktif (Öngörülü) müdahale, yakıt verimliliği'],
           ['Dezavantaj', 'Sürtünme kaynaklı yakıt tüketimi', 'Mekanik sistemlere göre daha karmaşık yapı'],
-          ['Tork dağılımı', 'Ön %40, arka %60', 'Ön %45, arka %55'],
+          ['Tork dağılımı', 'Ön %40, arka %60', 'Ön %40, arka %60'],
         ]}
       />
     </Section>

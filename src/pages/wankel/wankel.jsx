@@ -9,8 +9,8 @@ const Wankel = ({ page }) => (
         mühendislik dehası ve Mazda'nın RX efsanesi.
       </p>
       <p>Wankel motor, geleneksel pistonlu motorlardan farklı olarak dönen üçgen biçimli bir rotorla çalışan içten yanmalı bir motor tipidir.</p>
-      <p>Bu motor tipi, daha az hareketli parçaya sahip olduğundan daha pürüssüz bir çalışma sağlar ve titreşimi azaltır.</p>
-      <p>Wankel motorun tasarımı, enerji dönüşümünde daha yüksek verimlilik ve performans sunarak geleneksel motorlardan farklılık gösterir.</p>
+      <p>Bu motor tipi, daha az hareketli parçaya sahip olduğundan daha pürüzsüz bir çalışma sağlar ve titreşimi azaltır.</p>
+      <p>Wankel motor, küçük hacminden yüksek güç üretmesiyle geleneksel motorlardan ayrılır. Buna karşılık yanma odasının geniş yüzeyi ısı kaybını artırır; bu yüzden termal verimliliği pistonlu motorlardan düşüktür.</p>
       <Figure src="/wankel-motor.webp" alt="Atölye tezgâhında, rotoru görünen Wankel motoru">Wankel motorunun gövdesi ve rotoru</Figure>
     </Section>
 
@@ -59,7 +59,7 @@ const Wankel = ({ page }) => (
     </Section>
 
     <Section id="terimler" title="İngilizce Terimler">
-      <Points items={['Camshaft: Eksantrik Mil', 'Spark Plug: Buji', 'Stroke: Zaman / Vuruş', 'Efficiency: Verimlilik']} />
+      <Points items={['Eccentric Shaft: Eksantrik Mil', 'Spark Plug: Buji', 'Stroke: Zaman / Vuruş', 'Efficiency: Verimlilik']} />
       <p>Diğer terimler için <Link to="/vocabulary">Teknoloji Sözlüğü</Link>ne bakabilirsiniz.</p>
     </Section>
   </Article>
