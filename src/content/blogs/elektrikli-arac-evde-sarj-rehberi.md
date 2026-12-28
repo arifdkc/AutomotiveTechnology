@@ -15,6 +15,7 @@ Bilmeniz gerekenler:
 
 - Uzatma kablosu, çoklu priz veya adaptörle şarj etmeyin.
 - Kurulumdan önce tesisatınızı bir uzmana inceletin.
+- Apartmanda oturuyorsanız ev tipi prize göre plan yapmayın; 2028'de yürürlüğe girecek yönetmelik buna izin vermiyor.
 - Şarj süresini hesaplarken aracınızın kendi sınırını da dikkate alın.
 
 ## Priz mi, duvar ünitesi mi?
@@ -22,6 +23,8 @@ Bilmeniz gerekenler:
 Genel amaçlı priz devreleri tipik olarak en çok 16 A içindir; bu, her prizin saatlerce bu akımı güvenle taşıyacağı anlamına gelmez. Avrupa Komisyonu'nun [Sürdürülebilir Ulaşım Forumu rehberine (2025)](https://alternative-fuels-observatory.ec.europa.eu/sites/default/files/document-files/2025-02/guidance%20of%20fire%20safety%20for%20electric%20vehicles%20parked-MI0125004ENN.pdf) göre uzun süre yüksek akım çekilmesi ciddi yangın riski taşır. Aynı rehber, bazı kablo üstü cihazlardaki sıcaklık izlemesinin uzatma kablosu, grup priz veya adaptör kullanıldığında devre dışı kalabileceği konusunda uyarır.
 
 Aracınızın kılavuzu belirleyicidir. Örneğin yalnızca Renault 5 için hazırlanan [kullanım kılavuzu](https://www.user-manual.renault.com/en/content/renault-5-e-tech-electric/getting-know-your-vehicle/electric-vehicle/charging), ev prizinden ara sıra 8 A ile, araç için güçlendirilmiş prizden 14 veya 16 A ile şarjı tarif eder. Uzatma, adaptör ve çoklu prizi yasaklar; özel prizin yetkili bir profesyonel tarafından kurulmasını ister. Bu değerleri başka bir modele uygulamayın.
+
+Müstakil evde oturmuyorsanız bir noktaya daha dikkat edin: 1 Ocak 2028'de yürürlüğe girecek [yeni yangın yönetmeliği](#yeni-yangin-yonetmeligi), müstakil konutlar dışında ev tipi prizden şarja izin vermiyor. Mevcut binalar için bir yıllık geçiş süresi ve itfaiye görüşüne bağlı bir yol da var; ayrıntısı aşağıda.
 
 ## Ne kadar sürer?
 
@@ -49,7 +52,14 @@ Ortak otoparkta ise kat maliklerinin sayı ve arsa payı çoğunluğu aranır. E
 
 ### Yeni yangın yönetmeliği
 
-[EMO'nun duyurusuna göre](https://www.emo.org.tr/haber.php?id=106998&slug=bina-yangin-yonetmeligi-resmi-gazetede-yayimlandi), Bina Yangın Yönetmeliği 27 Kasım 2026 tarihli ve 33443 sayılı Resmî Gazete'de yayımlandı. 1 Ocak 2028'de yürürlüğe girecek yönetmelik, şarj sistemlerinin kurulum ve güvenlik koşullarını yeniden düzenliyor. Kalıcı bir kurulum planlıyorsanız projeyi hazırlayan uzmana bu değişikliği de sorun.
+[Bina Yangın Yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf), 27 Kasım 2026 tarihli ve 33443 sayılı Resmî Gazete'de yayımlandı ve 1 Ocak 2028'de yürürlüğe girecek. Evde şarjı en çok 60. madde ilgilendiriyor:
+
+- **Ev tipi priz:** Müstakil konutlar dışındaki yapılarda ev tipi prizden şarj yapılamayacak. Kablonun üzerinde kontrol ünitesi ve güvenlik protokolü bulunması bu kuralı değiştirmiyor.
+- **Kapalı otopark:** Şarj sistemleri için esas alınan üst sınır, doğrudan dışarıya giriş çıkışı olan katlarda kat kapasitesinin yüzde 20'si, diğer katlarda yüzde 10'u. Fiziki koşullar bir katta bu orana izin vermiyorsa toplam oran korunarak diğer katlarda kurulum yapılabilecek. Şarja erişim yetmediğinde bina sahibi veya yöneticisi ihtiyacı karar defterine işleyip yerel itfaiyeye yazılı başvurabilecek; itfaiye uygun görürse ilave sistem kurulabilecek.
+- **Kapalı veya katlı açık otopark:** Şarj alanında yangının yayılmasını engelleyecek önlem ve acil elektrik kesme butonu gerekecek. Gerekli olduğu durumlarda algılama ve erken uyarı sistemi de kurulacak.
+- **Araç asansörlü kapalı otopark:** Şarj sistemi kurulamayacak.
+
+Şarj sistemi kurulmuş veya kurulacak mevcut yapılarda da bu kurallara uyulması esas. Uyulamıyorsa yerel itfaiyenin görüşüne göre işlem yapılacak. Mevcut yapılara gerekli önlemleri almaları için yürürlük tarihinden itibaren bir yıl tanınıyor. Kalıcı bir kurulum planlıyorsanız projeyi hazırlayan uzmana bu koşulları şimdiden sorun.
 
 ## Kurmadan önce
 
@@ -106,4 +116,4 @@ Prizden çekilen enerjinin tamamı bataryaya ulaşmaz. İki aracı, Kia e-Niro v
 - [EMO sitesinde yayımlanan usul ve esaslar belgesi (PDF)](https://eski.emo.org.tr/ekler/0d93ff853004a65_ek.pdf?sube=13&tipi=2&turu=X)
 - [Vehicles (MDPI), 2021: AC şarj kayıpları çalışması](https://www.mdpi.com/2624-8921/3/4/43)
 - [EPDK: Elektrikli araçlar şarj hizmeti, sık sorulan sorular](https://www.epdk.gov.tr/Detay/Icerik/3-0-211/elektrikli-araclar-sarj-hizmeti)
-- [EMO: Bina Yangın Yönetmeliği duyurusu](https://www.emo.org.tr/haber.php?id=106998&slug=bina-yangin-yonetmeligi-resmi-gazetede-yayimlandi)
+- [Resmî Gazete, 27 Kasım 2026, sayı 33443: Bina Yangın Yönetmeliği, madde 60, 141, 147 ve geçici madde 4 (PDF)](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf)
