@@ -4,7 +4,7 @@ description: "Yeni araçlardaki dikkat dağınıklığı uyarısı (ADDW) gözü
 date: 2027-01-02
 category: nedir
 audience: rehber
-image: /kapak-dikkat-uyarisi.webp
+image: /kapak-dikkat-kamerasi.webp
 ---
 
 ## Kısa özet
@@ -35,7 +35,7 @@ Kısa kaçamaklar sayacı hemen sıfırlamaz. Yani gözünüzü bir an yola kald
 
 Kural burada çok nettir. Göz hizanızdan 30 derece aşağı inen bir düzlem düşünün. Bu düzlemin altı, sistemin izlediği temel bölgedir. Kucağınızdaki telefon bu bölgeye girebilir.
 
-![Yandan görünüş: göz hizasından 30 derece aşağı inen çizginin altı, sistemin süre tuttuğu aşağı bölgedir. Örnek olarak kucaktaki telefon gösterilmiştir.](/dikkat-uyarisi-bolge.webp)
+![Yandan görünen sürücü: göz hizası yola uzanır. Bu hizadan 30 derece aşağı inen çizginin altı izlenen bölgedir, örnekteki telefon kucakta ve bu bölgededir.](/dikkat-30-derece.webp)
 
 Ön cam, yan camlar ve bunların hemen çevresi normalde bu bölgenin dışında tutulur. Üretici isterse kapsamı genişletebilir. Bu yüzden iki farklı araba aynı bakışa farklı tepki verebilir.
 
@@ -80,3 +80,5 @@ Bir aracın bu sisteme sahip olup olmadığını donanım listesinden veya kulla
 - [Mevzuat Bilgi Sistemi: AB/2019/2144 yönetmeliği](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34512&MevzuatTur=7&MevzuatTertip=5)
 - [Aptiv: Sürücü izleme sistemi nedir?](https://aptiv.com/en/insights/article/what-is-a-driver-monitoring-system)
 - [Texas Instruments, SNVAA88: sürücü izlemede kızılötesi aydınlatma](https://ti.com/document-viewer/lit/html/SNVAA88/GUID-D7925A6E-088C-47CD-A156-500A4AE47CEC)
+
+*Görseller temsilidir ve yapay zekâ ile üretilmiştir.*

@@ -27,10 +27,21 @@
 
 /* Kullanıcı rehberi */
 .guide .cover {
-    height: clamp(230px, 38vw, 520px);
+    max-width: 1100px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
     object-fit: cover;
     border-bottom: var(--edge);
     background: var(--bg-soft);
+}
+
+@media (min-width: 1100px) {
+    .guide .cover {
+        border: var(--edge);
+        border-top: 0;
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
 }
 
 .column {
