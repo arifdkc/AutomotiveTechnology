@@ -17,10 +17,6 @@ Bilmeniz gerekenler:
 - 20 km/s ve üzerinde bu sınır 6 saniyedir.
 - Kamera kullanabilir, ama kim olduğunuzu belirlemesi yasaktır.
 
-<video controls playsinline preload="none" poster="/araban-izliyor-kapak.webp" width="720" height="1280" aria-label="Araban seni izliyor: 22 saniyelik çizgi film"><source src="/araban-izliyor.mp4" type="video/mp4"></video>
-
-*Videodaki seslendirme yapay zekâ ile üretilmiştir.*
-
 ## Gözünüzün nereye baktığını nasıl anlıyor?
 
 Avrupa Birliği'nin kuralı tek bir teknoloji dayatmaz, sonucu tarif eder: sistem bakışın yoldan ayrıldığını anlamalı ve sürücüyü uyarmalıdır. Yaygın çözüm, sürücüye bakan bir kameradır.
