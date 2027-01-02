@@ -2,6 +2,7 @@ import { Children } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './article.module.css';
 import { AUDIENCES, formatDate } from '../../content/blogMeta';
+import { INSTAGRAM_URL } from '../../content/social';
 
 // Yazının bir bölümü; başlığı teknik makalelerde içindekiler listesine de girer
 export const Section = ({ id, title, children }) => (
@@ -45,6 +46,17 @@ export const Callout = ({ title, text, to, linkText }) => (
   </aside>
 );
 
+// Yazıların sonundaki Instagram daveti
+const Follow = () => (
+  <aside className={styles.callout}>
+    <div>
+      <strong>Kısa videoları Instagram'da</strong>
+      <p>Otomobil teknolojisini eğlenceli videolarla anlatıyoruz.</p>
+    </div>
+    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram'da takip et</a>
+  </aside>
+);
+
 // Bütün yazıların ortak düzeni. Görünüm yazının audience değerinden gelir:
 // rehber tek sütun ve tam genişlikte kapak, teknik ise içindekiler listesiyle iki sütun.
 // html verilirse (Markdown yazılar) children yerine o basılır.
@@ -77,6 +89,7 @@ const Article = ({ page, html, children }) => {
         <div className={`container ${styles.column}`}>
           {heading}
           {content}
+          <Follow />
         </div>
       </article>
     );
@@ -95,7 +108,10 @@ const Article = ({ page, html, children }) => {
           <h2>Bu makalede</h2>
           {toc.map(({ id, title: name }) => <a key={id} href={`#${id}`}>{name}</a>)}
         </nav>
-        {content}
+        <div>
+          {content}
+          <Follow />
+        </div>
       </div>
     </article>
   );

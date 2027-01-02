@@ -4,9 +4,10 @@ import styles from './footer.module.css';
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
+import { faGithub, faInstagram, faLinkedin, faYoutube } from '@fortawesome/free-brands-svg-icons'
 import { faArrowUp, faGlobe } from '@fortawesome/free-solid-svg-icons'
 import { TERMS } from '../../content/glossary';
+import { INSTAGRAM_URL, YOUTUBE_URL } from '../../content/social';
 
 // CSS yukarıda statik yükleniyor; simgeler JS çalışmadan da doğru boyutta görünür
 config.autoAddCss = false;
@@ -47,6 +48,8 @@ const COLUMNS = [
 ];
 
 const SOCIAL = [
+  [INSTAGRAM_URL, 'Instagram', faInstagram],
+  [YOUTUBE_URL, 'YouTube', faYoutube],
   ['https://github.com/arifdkc', 'GitHub', faGithub],
   ['https://www.linkedin.com/in/arif-emre-dikici-315545294/', 'LinkedIn', faLinkedin],
   ['https://arifemredikici.com/', 'Kişisel site', faGlobe],

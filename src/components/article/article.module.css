@@ -171,6 +171,14 @@
     border-radius: var(--radius);
 }
 
+.prose video {
+    display: block;
+    width: min(360px, 100%);
+    height: auto;
+    margin: 32px auto 0;
+    border-radius: var(--radius);
+}
+
 .prose figcaption {
     margin-top: 10px;
     font-size: 16px;
